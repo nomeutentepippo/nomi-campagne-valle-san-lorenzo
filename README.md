@@ -6,6 +6,12 @@ La carta si apre su Civezza e comprende anche Cipressa, Costarainera, Pietrabrun
 
 Seleziona un nome sulla carta o nell’elenco per consultare le fonti della scheda. In **Livelli e legenda** puoi attivare i nomi in dialetto dove disponibili, sovrapporre i fogli catastali e, ingrandendo la carta, interrogare le singole particelle.
 
+## Dai confini degli atti alle mappe catastali
+
+[15 proposte sulla carta](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ricostruzioni) · [117 schede](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#nuove) · [9 prove sui mappali](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#prove) · [Fonti e metodo](fonti/CONFINI.md)
+
+Per [Chiazze](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#DOC-L-CHIAZZE), [Cà delli Cerchi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#DOC-L-CA-DELLI-CERCHI) e [Banchetta](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#DOC-L-BANCHETTA) la carta mostra in viola i perimetri ipotizzati sui fogli di impianto. A Banchetta sono due case alternative presso San Rocco. Le [12 zone in blu](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#zone) indicano dove cercare. Per le [102 voci ancora aperte](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#aperti) la scheda riporta gli indizi e la verifica da fare. Le proposte hanno un livello QGIS separato dalle campagne.
+
 ## Correggere le aree e integrare le fonti
 
 [Scarica il progetto QGIS](https://github.com/nomeutentepippo/nomi-campagne-valle-san-lorenzo/archive/refs/heads/main.zip) · [Guida pratica](qgis/README.md) · [GeoJSON e CSV](dati/)
@@ -14,9 +20,9 @@ Estrai lo ZIP e apri **qgis/Valle.qgz**. Attiva la matita su **campagne** per co
 
 ## Nomi nelle fonti scritte
 
-[Indice dello spoglio](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#spoglio) · [Atti e attestazioni notarili](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#diretti) · [Nomi da localizzare](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#nuove) · [Metodo e verifiche](fonti/README.md)
+[Indice dello spoglio](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#spoglio) · [Atti e attestazioni notarili](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#diretti) · [Nomi da fonti scritte](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#nuove) · [Metodo e verifiche](fonti/README.md)
 
-Le 597 schede di partenza e le 117 nuove voci senza geometria rimandano a 525 nomi distinti per ambito. Sono disponibili 92 note linguistiche o storiche e 817 collegamenti fra 170 nomi e 649 riferimenti distinti su [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Più registrazioni possono dipendere dal medesimo atto. Un’attestazione non prova da sola l’estensione della campagna.
+Le 597 schede di partenza e le 117 voci documentarie rimandano a 525 nomi distinti per ambito. Sono disponibili 92 note linguistiche o storiche e 837 collegamenti fra 170 nomi e 665 riferimenti distinti su [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Più registrazioni possono dipendere dal medesimo atto. Un’attestazione non prova da sola l’estensione della campagna.
 
 Per cercare in tutti i comuni scegli **Valle intera**. Puoi digitare una grafia come «Chian del Bò» o una sigla come «N0421.1». Apri **Archivio → Carte della Valle** per controllare anche gli esiti senza identificazione. Nelle schede usa **Altri nomi nelle stesse fonti** per confrontare i toponimi menzionati insieme.
 

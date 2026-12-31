@@ -67,6 +67,8 @@ def generate(page, database=DATABASE):
         citations = rows(db,'citazioni','chiave,anno,sigla')
         links = rows(db,'schede','id')
         areas = rows(db,'campagne','id')
+        confronti = rows(db,'ricostruzioni','chiave')
+        tratti = rows(db,'tracce','chiave,fid')
     finally:
         db.close()
     lex = {}
@@ -157,11 +159,73 @@ def generate(page, database=DATABASE):
                         grafie=' | '.join(c['grafia'] for c in refs),
                         stati=' | '.join(c['stato'] for c in refs),
                         nota='' if refs else u['nota']))
-    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio)
+    # Le ipotesi sono distinte dai perimetri della carta iniziale.
+    prove, schede_prove, geo_prove = {}, [], []
+    with (ROOT / 'dati/compatibilita.csv').open(encoding='utf-8-sig',newline='') as f:
+        test = {}
+        for caso in csv.DictReader(f):
+            k = caso['chiave']
+            require(k in lex and any(c['sigla']==caso['sigla'] for c in lex[k]['documenti']),
+                    'Fonte del test assente '+k)
+            prova = test.setdefault(k, dict(sigla=caso['sigla'],criterio=caso['criterio'],codici=[]))
+            require(prova['sigla']==caso['sigla'] and prova['criterio']==caso['criterio'],
+                    'Test non univoco '+k)
+            prova['codici'].append(caso['codice'])
+    with sqlite3.connect((Q/'basi.gpkg').resolve().as_uri()+'?mode=ro', uri=True) as db:
+        mappali = {x[0] for x in db.execute('SELECT codice FROM particelle')}
+    for z in confronti:
+        k = z['chiave']
+        require(k.startswith('DOC-') and k in lex and k not in prove, 'Chiave del confronto errata '+k)
+        require(z['nome']==lex[k]['nome'] and z['ambito']==lex[k]['territorio'], 'Controllare nome e ambito '+k)
+        require(z['confini'] and z['riscontro'] and z['verifica'], 'Manca la motivazione di '+k)
+        require(set(z['confronti'].split()) <= lookup.keys(), 'Confronto senza scheda '+k)
+        require(set(z['mappali'].split()) <= mappali, 'Particella non in carta '+k)
+        if k in test:
+            require(set(test[k]['codici']) <= mappali, 'Controllare il test '+k)
+        g, pos = None, None
+        blob = z.pop('geom')
+        if blob:
+            area = polygon(blob, k)
+            require(z['esito'] in ('Ipotesi di perimetro','Zona di confronto') and z['carta'],
+                    'Specificare esito e fonte cartografica '+k)
+            g = sh.geometry.mapping(area)
+            p = area.representative_point()
+            pos = [p.y,p.x]
+        else:
+            require(z['esito']=='Da localizzare' and not z['mappali'], 'Manca la geometria di '+k)
+        z['fogli'] = ' '.join(sorted({a.split('.')[0] for a in z['mappali'].split()}))
+        z['sigle'] = ' '.join(c['sigla'] for c in lex[k]['documenti'])
+        z['link'] = 'https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#'+k
+        z['compatibili'] = len(test[k]['codici']) if k in test else ''
+        schede_prove.append(z)
+        geo_prove.append(dict(type='Feature', geometry=g, properties=z))
+        prove[k] = dict(z, g=g, pos=pos, prova=test.get(k))
+    require(test.keys() <= prove.keys(), 'Mancano confronti con le particelle')
+    tracce = []
+    for z in tratti:
+        k = z['chiave']
+        require(k in prove and z['foglio'] in core['sheets'] and z['nome'] and
+                z['tipo'] in ('strada','acqua','edificio'), 'Controllare la traccia '+k)
+        b = z.pop('geom')
+        require(b and b[:2]==b'GP', 'Traccia priva di geometria '+k)
+        g = sh.from_wkb(b[8+(0,32,48,48,64)[(b[3]>>1)&7]:])
+        require(g.geom_type=='LineString' and g.is_valid and g.length>0 and
+                sh.box(7.7,43.7,8.2,44.1).covers(g), 'Traccia non valida '+k)
+        f = dict(type='Feature', geometry=sh.geometry.mapping(g), properties=z)
+        prove[k].setdefault('tracce',[]).append(f)
+        tracce.append(f)
+    for s in nuove:
+        if s['chiave'] in prove:
+            s['categoria'] = prove[s['chiave']]['esito']
+    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,ricostruzioni=prove)
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
              'dati/campagne.geojson':('{"type":"FeatureCollection","features":[\n'+
                  ',\n'.join(map(dump,features))+'\n]}\n').encode('utf8'),
+             'dati/tracce.geojson':(dump(dict(type='FeatureCollection',features=tracce))+'\n').encode('utf8'),
+             'dati/ricostruzioni.csv':csvdata(schede_prove,list(schede_prove[0])),
+             'dati/ricostruzioni.geojson':('{"type":"FeatureCollection","features":[\n'+
+                 ',\n'.join(map(dump,geo_prove))+'\n]}\n').encode('utf8'),
              'dati/nomi.csv':csvdata(names, list(names[0])),
              'dati/citazioni.csv':csvdata(citations,['chiave','sigla','anno','tipo','grafia','stato','nota','fonte','url']),
              'dati/schede.csv':csvdata(links+nuove, list(links[0])),

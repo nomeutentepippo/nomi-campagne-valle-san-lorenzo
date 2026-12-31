@@ -36,9 +36,18 @@ Per esempio [Fascei](https://nomeutentepippo.github.io/nomi-campagne-valle-san-l
 
 Aggiungi in **nomi** una chiave univoca con prefisso `DOC-`, per esempio `DOC-C-ESEMPIO`. Inserisci il nome, il territorio di ricerca e lo stato. Collega almeno una riga di **citazioni**. Per i nomi delle frazioni usa esattamente **Lingueglietta**, **Torre Paponi** o **Boscomare**. Conserva la grafia della fonte comprese le parentesi di lettura. Usa **Nella rubrica** per un titolo redazionale. Lascia vuota l’etimologia se non hai una fonte.
 
-Il programma crea una voce consultabile nell’atlante per ogni chiave `DOC-`. La tabella **schede** nel GeoPackage conserva la corrispondenza delle sole schede di partenza. L’esportazione [schede.csv](../dati/schede.csv) comprende anche quelle documentarie. Se si individua un terreno, crea in **campagne** un’area con un proprio ID `ADD-` e la stessa chiave `DOC-`. Conserva la testimonianza originaria con il suo identificativo.
+Il programma crea una voce consultabile nell’atlante per ogni chiave `DOC-`. La tabella **schede** nel GeoPackage conserva la corrispondenza delle sole schede di partenza. L’esportazione [schede.csv](../dati/schede.csv) comprende anche quelle documentarie. Per un terreno identificato e verificato, crea in **campagne** un’area con un proprio ID `ADD-` e la stessa chiave `DOC-`. Conserva la testimonianza originaria con il suo identificativo.
 
 Per controllare rimandi, grafie, corrispondenze dubbie ed esiti negativi consulta la [guida alle fonti](../fonti/README.md). Conserva la cartella **fonti** accanto a **dati** quando copi il progetto.
+
+### Correggere le ipotesi tratte dagli atti
+
+1. Apri la tabella di **ricostruzioni** e cerca la chiave `DOC-`. Il livello contiene 117 righe, comprese le 102 ancora senza geometria. Mantieni la stessa chiave, il nome e l’ambito usati in **nomi**. Il livello **tracce** mostra in sola lettura i riferimenti disegnati sui fogli storici.
+2. Attiva la modifica di **ricostruzioni**. Usa lo strumento vertici sui contorni esistenti. Per una riga senza geometria seleziona solo quella riga e usa **Aggiungi parte** per disegnarla. Puoi delimitare più alternative nella stessa riga. Il formato è MultiPolygon in WGS 84, EPSG:4326.
+3. Scrivi in **confini** gli indizi del documento, in **riscontro** il confronto con la carta e in **verifica** il dubbio che rimane. Inserisci il foglio e i riferimenti storici in **carta**. In **mappali** usa soltanto i codici odierni del livello particelle, separati da spazi. In **confronti** puoi elencare gli ID delle schede di partenza nello stesso modo.
+4. Scegli **Ipotesi di perimetro** per un contorno motivato oppure **Zona di confronto** per un luogo da indagare. Per **Da localizzare** lascia vuoti geometria e mappali. Salva e controlla i collegamenti in **citazioni**. Le proposte restano distinte dal livello **campagne**.
+
+Per i criteri e le fonti consulta [Dai confini scritti alle ipotesi sulla carta](../fonti/CONFINI.md). Conserva `dati/compatibilita.csv` insieme al progetto. Se cambi la base delle particelle o le regole del confronto, esegui `python cerca_confini.py` prima di `python aggiorna.py` e ricontrolla i risultati e le note.
 
 ### Criteri e limiti della prima edizione
 
