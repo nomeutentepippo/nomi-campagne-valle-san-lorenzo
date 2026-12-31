@@ -1,0 +1,145 @@
+"""Esporta il GeoPackage in HTML, GeoJSON e CSV, senza accessi alla rete.
+Python 3.10+ e Shapely 2. Chiudere prima il progetto in QGIS.
+"""
+from pathlib import Path
+import argparse
+import csv
+import io
+import json
+import re
+import sqlite3
+from urllib.parse import urlsplit
+import shapely as sh
+
+ROOT = Path(__file__).resolve().parent
+Q = ROOT / 'qgis'
+DATABASE = Q / 'atlante.gpkg'
+BEGIN = '\nconst edizioneGis='
+END = ';\n// fine edizione GIS\n'
+KEY = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,80}')
+
+def require(test, error):
+    if not test:
+        raise ValueError(error)
+
+def dump(z):
+    return json.dumps(z, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('</', '<\\/')
+
+def rows(db, name, order):
+    return [{k: (v if v is not None else '') for k, v in dict(r).items() if k != 'fid'}
+            for r in db.execute('SELECT * FROM '+name+' ORDER BY '+order)]
+
+def csvdata(rows, fields):
+    buf = io.StringIO(newline='')
+    writer = csv.DictWriter(buf, fields, lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue().encode('utf-8-sig')
+
+def polygon(blob, identifier):
+    # OGC GeoPackage 1.3, intestazione binaria seguita dal WKB.
+    require(isinstance(blob, bytes) and blob[:2] == b'GP', identifier+' · geometria mancante')
+    flags = blob[3]
+    env = (flags >> 1) & 7
+    srid = int.from_bytes(blob[4:8], 'little' if flags & 1 else 'big', signed=True)
+    require(srid == 4326 and env <= 4, identifier+' · usare EPSG:4326')
+    geom = sh.from_wkb(blob[8 + (0,32,48,48,64)[env]:])
+    require(not geom.is_empty and geom.is_valid and geom.geom_type in ('Polygon','MultiPolygon'),
+            identifier+' · geometria non valida, '+sh.is_valid_reason(geom))
+    require(sh.box(7.7,43.7,8.2,44.1).covers(geom), identifier+' · fuori zona')
+    return geom
+
+def generate(page, database=DATABASE):
+    require(page.count(BEGIN)==1 and page.count(END)==1, 'Blocco GIS mancante o ripetuto')
+    start = page.split(BEGIN)[0]
+    end = page.split(END)[1]
+    core = json.loads(start.rsplit('\nconst data=',1)[1].split(';\nconst parcels=',1)[0])
+    atlas = {v['id']:v for v in core['items']}
+    expected = {i for i,v in atlas.items() if v['status'] in {'Area stimata','Nucleo stimato'}}
+    for suffix in ('-wal','-journal'):
+        f = Path(str(database)+suffix)
+        require(not f.exists() or not f.stat().st_size, 'Chiudere QGIS prima dell’esportazione')
+    db = sqlite3.connect(database.resolve().as_uri()+'?mode=ro', uri=True)
+    db.row_factory = sqlite3.Row
+    try:
+        require(db.execute('pragma integrity_check').fetchone()[0]=='ok', 'GeoPackage danneggiato')
+        names = rows(db,'nomi','chiave')
+        citations = rows(db,'citazioni','chiave,anno,sigla')
+        links = rows(db,'schede','id')
+        areas = rows(db,'campagne','id')
+    finally:
+        db.close()
+    lex = {}
+    seen = set()
+    for z in names+citations:
+        k = z['chiave']
+        require(KEY.fullmatch(k), 'Chiave non valida '+k)
+        if z['url']:
+            link = urlsplit(z['url'])
+            require(link.scheme=='https' and link.hostname and not link.username, 'Usare un indirizzo HTTPS per '+k)
+        if 'sigla' in z:
+            require(k in lex and z['sigla'] and z['tipo'] and z['fonte'] and z['stato'], 'Citazione incompleta per '+k)
+            ref = k,z['sigla']
+            require(ref not in seen, 'Citazione duplicata '+str(ref))
+            seen.add(ref)
+            lex[k]['documenti'].append(z)
+        else:
+            require(k not in lex and z['nome'] and z['territorio'] and z['stato'], 'Nome mancante o duplicato '+k)
+            require(not z['etimologia'] or (z['fonte'] and z['stato']!='Da studiare'), 'Indicare fonte e stato per '+k)
+            lex[k] = dict(z,documenti=[])
+    lookup = {s['id']:s['chiave'] for s in links}
+    require(len(links)==len(lookup) and lookup.keys()==atlas.keys(), 'Controllare le schede di partenza')
+    require(set(lookup.values()) <= lex.keys(), 'Scheda senza nome associato')
+    changes, features, used = {}, [], set()
+    for z in areas:
+        i,k = z['id'],z['chiave']
+        require(KEY.fullmatch(i) and i not in used and i not in ('constructor','prototype'), 'ID errato o doppio '+i)
+        used.add(i)
+        require(k in lex and z['nome'] and z['comune'] in core['towns'], 'Controllare nome, chiave e comune di '+i)
+        require(z['settore'] in (z['comune'], *core['settori'].keys()) and z['settore']==lex[k]['territorio'], 'Controllare settore '+i)
+        g = polygon(z.pop('geom'),i)
+        ref = atlas.get(i)
+        if ref:
+            require(i in expected and k==lookup[i] and z['nome']==ref['n'] and z['comune']==ref['t']
+                    and z['categoria']==ref['status'], 'Identità della stima iniziale alterata '+i)
+        else:
+            require(i.startswith('ADD-'), 'Per le aggiunte usare ID con prefisso ADD-')
+            lookup[i] = k
+        geom = sh.geometry.mapping(g)
+        modified = not ref or not g.equals(sh.geometry.shape(ref['g']))
+        if modified or z['nota'] or z['fonte']:
+            require(z['fonte'].strip(), 'Indicare la fonte della revisione '+i)
+            p = g.representative_point()
+            changes[i] = dict(z, g=geom, pos=[p.y,p.x], modificata=modified)
+        features.append(dict(type='Feature', geometry=geom, properties=dict(z,modificata=modified)))
+    require(expected<=used, 'Mancano aree di partenza '+str(sorted(expected-used)))
+    require(lex.keys()==set(lookup.values()), 'Nomi senza scheda o area '+str(lex.keys()-set(lookup.values())))
+    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes)
+    html = start+BEGIN+dump(edition)+END+end
+    files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
+             'dati/campagne.geojson':('{"type":"FeatureCollection","features":[\n'+
+                 ',\n'.join(map(dump,features))+'\n]}\n').encode('utf8'),
+             'dati/nomi.csv':csvdata(names, list(names[0])),
+             'dati/citazioni.csv':csvdata(citations,['chiave','sigla','anno','tipo','grafia','stato','nota','fonte','url']),
+             'dati/schede.csv':csvdata(links, list(links[0]))}
+    print(len(features),'aree,',len(names),'nomi,',len(citations),'rimandi,',len(changes),'revisioni o aggiunte')
+    return files
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true',help='verifica senza scrivere')
+    args = parser.parse_args()
+    files = generate((ROOT/'index.html').read_text('utf8'))
+    for name,content in files.items():
+        dest = ROOT/name
+        if dest.exists() and dest.read_bytes()==content:
+            continue
+        require(not args.check, 'Rigenerare '+name)
+        dest.parent.mkdir(exist_ok=True)
+        tmp = dest.with_suffix(dest.suffix+'.tmp')
+        tmp.write_bytes(content)
+        tmp.replace(dest)
+        print('Aggiornato', name)
+
+if __name__ == '__main__':
+    main()

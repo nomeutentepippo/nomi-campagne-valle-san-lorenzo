@@ -1,2 +1,7 @@
-index.html -text
+index.html -text whitespace=cr-at-eol
 README.md text eol=lf
+*.gpkg binary
+*.qgz binary
+*.geojson text eol=lf
+*.csv text eol=lf
+*.py text eol=lf

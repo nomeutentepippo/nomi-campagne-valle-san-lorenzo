@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.gpkg-*
+*.qgz~
+*.qgs~
+*.tmp
+.venv/
