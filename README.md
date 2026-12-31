@@ -8,9 +8,11 @@ Seleziona un nome sulla carta o nell’elenco per consultare le fonti della sche
 
 ## Partite e volture
 
-[Apri i mappali delle sette partite](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite) · [Piste per 102 nomi](dati/ricerche.csv) · [Partitari dei fabbricati](dati/partitari.csv) · [Fonti e limiti](fonti/PARTITE.md)
+[Apri la carta delle partite](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite) · [Piste per 102 nomi](dati/ricerche.csv) · [Partitari dei fabbricati](dati/partitari.csv) · [Fonti e limiti](fonti/PARTITE.md)
 
-L’inventario provinciale del 2013 fornisce 53 riferimenti a mappali. In turchese sono visibili i 41 che trovano riscontro negli elenchi successivi e nella base attuale. La lettura di **13 microfilm** ha permesso di confrontare altri **10 mappali**, indicati con un tratteggio viola. Due righe restano senza geometria. Le schede delle partite [760](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-760) e [1508](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-1508) di Lingueglietta e [344](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-344) di Costarainera riportano dieci annotazioni di voltura. Sono disponibili le [letture e le ricerche senza esito](dati/volture.csv) e i [nuovi confronti](dati/riscontri_registro.geojson). I bordi sono quelli delle particelle attuali.
+L’inventario provinciale del 2013 fornisce 53 riferimenti a mappali. In turchese sono visibili i 41 che trovano riscontro negli elenchi successivi e nella base attuale. La prima lettura del registro ha permesso di confrontare altri **10 mappali**, indicati con un tratteggio viola. La ricerca per immobile conferma anche il 770 di Costarainera al foglio 4. Delle 53 righe del 2013 solo il 769 rimane senza contorno. Le schede delle partite [760](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-760) e [1508](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-1508) di Lingueglietta e [344](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-344) di Costarainera riportano dieci annotazioni di voltura. Sono disponibili le [letture e le ricerche senza esito](dati/volture.csv) e i [nuovi confronti](dati/riscontri_registro.geojson). I bordi sono quelli delle particelle attuali.
+
+La [partita 95 di Civezza](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-95) aggiunge sei terreni in cinque località e tre annotazioni di voltura. A [Cipressa](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-1107) si vede come dal 600 della partita 1107 si arrivi al 1215 attraverso due frazionamenti. Questi sette terreni e il 770 sono nel [livello arancione](dati/beni_documentati.geojson). **Sono visibili 59 mappali su 60**, dopo il confronto di 14 scansioni e una visura storica per immobile.
 
 Le schede conservano la distinzione tra un confronto geografico e un’identificazione documentata. I 102 nomi conservano gli indizi per proseguire la ricerca, compresi [33 rinvii all’indice notarile](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#repertori).
 
@@ -24,13 +26,13 @@ Per [Chiazze](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/
 
 [Scarica il progetto QGIS](https://github.com/nomeutentepippo/nomi-campagne-valle-san-lorenzo/archive/refs/heads/main.zip) · [Guida pratica](qgis/README.md) · [GeoJSON e CSV](dati/)
 
-Estrai lo ZIP e apri **qgis/Valle.qgz**. Attiva la matita su **campagne** per correggere uno dei 286 perimetri stimati o disegnarne uno nuovo. I 49 fogli e le particelle fanno da riferimento. La versione di partenza resta disponibile in **stime_iniziali**. Il lavoro si salva in un GeoPackage standard, senza servizi a pagamento. L’aggiornamento della carta pubblica richiede un passaggio di revisione e pubblicazione descritto nella guida.
+Estrai lo ZIP e apri **qgis/Valle.qgz**. Attiva la matita su **campagne** per correggere uno dei 291 perimetri stimati o disegnarne uno nuovo. I 49 fogli e le particelle fanno da riferimento. La versione di partenza resta disponibile in **stime_iniziali**. Il lavoro si salva in un GeoPackage standard, senza servizi a pagamento. L’aggiornamento della carta pubblica richiede un passaggio di revisione e pubblicazione descritto nella guida.
 
 ## Nomi nelle fonti scritte
 
 [Indice dello spoglio](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#spoglio) · [Atti e attestazioni notarili](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#diretti) · [Nomi da fonti scritte](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#nuove) · [Metodo e verifiche](fonti/README.md)
 
-Le 597 schede di partenza e le 117 voci documentarie rimandano a 525 nomi distinti per ambito. Sono disponibili 92 note linguistiche o storiche e 838 collegamenti fra 171 nomi e 665 riferimenti distinti su [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Più registrazioni possono dipendere dal medesimo atto. Un’attestazione non prova da sola l’estensione della campagna.
+Le 597 schede di partenza, le 117 voci documentarie e i cinque nuovi contorni comunali rimandano a 528 nomi distinti per ambito. Sono disponibili 92 note linguistiche o storiche e 838 collegamenti fra 171 nomi e 665 riferimenti distinti su [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Più registrazioni possono dipendere dal medesimo atto. Un’attestazione non prova da sola l’estensione della campagna.
 
 Per cercare in tutti i comuni scegli **Valle intera**. Puoi digitare una grafia come «Chian del Bò» o una sigla come «N0421.1». Apri **Archivio → Carte della Valle** per controllare anche gli esiti senza identificazione. Nelle schede usa **Altri nomi nelle stesse fonti** per confrontare i toponimi menzionati insieme.
 

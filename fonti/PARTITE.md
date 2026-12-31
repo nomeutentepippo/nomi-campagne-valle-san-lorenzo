@@ -4,11 +4,33 @@
 
 ## Che cosa è stato recuperato
 
-La Provincia indica **sette numeri di partita del Catasto Terreni** in un inventario del proprio patrimonio. L’Archivio di Stato di Imperia pubblica le segnature di **15 registri del Catasto Fabbricati** per le sette intestazioni della valle. Sono due serie indipendenti. Nessuna delle 102 ricerche è stata chiusa sulla sola base di questi indici. Per tre delle sette partite abbiamo recuperato le immagini del registro e letto i rimandi alle volture.
+La Provincia indica **sette numeri di partita del Catasto Terreni** in un inventario del proprio patrimonio. L’Archivio di Stato di Imperia pubblica le segnature di **15 registri del Catasto Fabbricati** per le sette intestazioni della valle. Sono due serie indipendenti. Nessuna delle 102 ricerche è stata chiusa sulla sola base di questi indici. Per tre delle sette partite abbiamo recuperato le immagini del registro e letto i rimandi alle volture. Le ricerche per immobile hanno poi aggiunto la partita 95 di Civezza, la 1107 del predecessore di un terreno di Cipressa e un riscontro per la 2354. In totale sono state recuperate 14 scansioni e una visura storica per immobile.
 
 Le 102 voci rimaste aperte comprendono 79 riferiti a Lingueglietta, 16 a Boscomare, 6 a Torre Paponi e uno a Civezza. Le 170 citazioni corrispondono a 154 sigle distinte di [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Per ogni nome la tabella **ricerche** seleziona un documento da cui iniziare e indica cosa cercare. La data è quella della scheda e può differire dalla data dell’atto richiamato.
 
-## Lettura del Registro delle partite dei terreni
+## Civezza e ulteriori riscontri per immobile
+
+[Partita 95](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-95) · [Inventario di Civezza del 2024](https://www.comune.civezza.im.it/portals/1817/SiscomArchivio/8/IMMOBILI%202024.xlsx) · [Inventario del 2021](https://www.comune.civezza.im.it/portals/1817/SiscomArchivio/8/immobilicivezza2021.xlsx) · [Otto confronti in GeoJSON](../dati/beni_documentati.geojson)
+
+Gli inventari del Comune di Civezza indicano i nomi delle località. La ricerca per immobile ha restituito la **partita 95** per I/440, II/194 e III/206. Il registro al carico della partita permette di riconoscere anche III/271, III/638 e III/1047. Le cinque schede disegnano i soli terreni documentati. I confini delle campagne possono estendersi oltre questi mappali.
+
+| Località secondo il Comune | Foglio e mappali | Riscontro |
+| --- | --- | --- |
+| [Fossato dei Sassi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ADD-C755-FOSSATO-DEI-SASSI) | I/440 | Uliveto di 736 m². Si conserva anche la stima di Poggi che si sovrappone al terreno. |
+| [Pantai Soprani](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ADD-C755-PANTAI-SOPRANI) | II/194 | Uliveto di 1.067 m². Il rapporto con la stima di Pantai Superiore resta da verificare. |
+| [Giro Muraude](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ADD-C755-GIRO-MURAUDE) | III/206 e 271 | Due appezzamenti disgiunti, senza includere la striscia intermedia. Per il 206 il dato di superficie del registro diverge dai 290 m² dell’inventario. |
+| [Cianelli](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ADD-C755-CIANELLI) | III/638 | Uliveto di 622 m². Si conserva anche la stima precedente. |
+| [Molino d’Olca](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ADD-C755-MOLINO-D-OLCA) | III/1047 | Terreno di 73 m². La scheda è collegata alla voce Mulino d’Olca. |
+
+La nota 12 del 27 agosto 1958 riguarda un’espropriazione, la 34 del 24 novembre 1958 una compravendita. I due numeri barrati si confrontano con la colonna dello scarico. La nota 36 del 1966 è richiamata in due registrazioni per i mappali 1047 e 206 con atto del 9 dicembre 1965. Si conta una volta sola. Queste letture aggiungono tre note alle dieci della prima serie e una scansione alle tredici precedenti.
+
+**[Cipressa A](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-1107)**. La visura storica di XII/1215, pp. 1–5, documenta il predecessore 600, di 1.050 m² all’impianto meccanografico del 1976 e di 990 m² dopo la verifica del 1989. A p. 3 la **1107** è la partita del 600. I frazionamenti del 2001 e del 2003 portano al 1098 di 63 m² e poi al 1215 di 10 m². Il contorno è del solo 1215. La partita non si estende automaticamente ai successori e il suo microfilm resta da consultare.
+
+**[Costarainera](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-2354)**. La ricerca per immobile ha restituito **IV/770, partita 2354, 51 m²**. Il foglio e la superficie concordano con il [2021, p. 4](https://www.provincia.imperia.it/sites/default/files/allegati/allegato/Tabella-terreni%20-01032021.pdf#page=4). La superficie grafica del contorno attuale risulta inferiore. Il 769 rimane sospeso. Non è stato acquisito un microfilm per la 2354.
+
+La carta aggiornata mostra **59 mappali su 60 riferimenti**. Ai 51 del confronto iniziale si aggiungono 6 terreni di Civezza, 1 di Cipressa e il 770 di Costarainera, già incluso nella serie del 2013. Il tratto arancione distingue gli otto confronti aggiunti. Il bilancio delle sole righe del 2013 è quindi 52 su 53. Nel registro di provenienza la chiave è la coppia territorio e partita. Il dato aggiuntivo di Cipressa riguarda esplicitamente un predecessore.
+
+## Prima serie di ricerche sui numeri dell’inventario provinciale
 
 [Annotazioni ed esiti in CSV](../dati/volture.csv) · [Dieci mappali di confronto in GeoJSON](../dati/riscontri_registro.geojson) · [Servizio dell’Agenzia delle Entrate](https://www.agenziaentrate.gov.it/portale/consultazione-registro-partite-catastali/consultazione-registro-partite-catastali)
 
@@ -16,8 +38,8 @@ Il 31 dicembre 2026 la ricerca gratuita per numero presso l’ufficio di Imperia
 
 | Territorio | Esito e riferimento per una nuova ricerca |
 | --- | --- |
-| Civezza | C755, senza sezione da scegliere. Per Ciassetti serve un numero di partita dei terreni. |
-| Cipressa | C718 A. Manca il numero. Per Piani Paorelli distinguere le due giurisdizioni di Cipressa e Costarainera. |
+| Civezza | C755, senza sezione da scegliere. Il numero 95 è del Comune. Per Ciassetti serve ancora un riferimento catastale specifico. |
+| Cipressa | C718 A. La visura storica ha poi restituito la 1107 per XII/600. Per Piani Paorelli distinguere le due giurisdizioni di Cipressa e Costarainera. |
 | Lingueglietta | C718 B. Partite 760 e 1508. Per gli altri passaggi vedi le pagine della tabella seguente. |
 | Costarainera | D114. La 344 continua alle pp. 345 e 346. Nessun microfilm restituito per la 2354. |
 | Pietrabruna | G607 A. Manca il numero. |
@@ -47,9 +69,9 @@ Le tre pagine formano una sequenza. Il trasporto dei saldi a p. 345 e poi a p. 3
 
 Gli scarichi comprendono una voltura del 1941 per il 290, una del 1961 per il 361 e la nota 203/69 registrata il 7 dicembre 1970. In quest’ultimo caso il foglio IV, mappale 560 di 43 m², viene ripartito in 560 e 575, rispettivamente di 24 e 19 m². Le registrazioni figurano alle pp. 345 e 346. Le due destinazioni della stessa nota si contano una volta sola.
 
-### Come leggere i contorni
+### Come leggere i contorni della prima serie
 
-La carta distingue **41 contorni turchesi** concordi negli inventari e **10 contorni viola tratteggiati** scelti con il registro. Dei 51 riferimenti visibili, **41** hanno anche una lettura diretta del registro, di cui 31 turchesi e 10 viola. I 10 turchesi di San Lorenzo al Mare hanno solo riscontro d’inventario. I restanti due riferimenti, 769 e 770 della 2354, restano senza geometria. Il confronto usa la base attuale dell’Agenzia delle Entrate, CC BY 4.0, e lascia intatte le righe originarie del 2013.
+Il primo confronto distingue **41 contorni turchesi** concordi negli inventari e **10 contorni viola tratteggiati** scelti con il registro. Dei 51 riferimenti visibili, **41** hanno anche una lettura diretta del registro, di cui 31 turchesi e 10 viola. I 10 turchesi di San Lorenzo al Mare hanno solo riscontro d’inventario. In questa prima serie il 769 e il 770 della 2354 erano senza geometria. Il 770 è stato poi identificato per immobile. Il confronto usa la base attuale dell’Agenzia delle Entrate, CC BY 4.0, e lascia intatte le righe originarie del 2013.
 
 - A **Lingueglietta** per il 73 si mostra il riferimento IV/73 del 1942, 188 m², coerente con il valore 1,88 del 2013. Il III/73 di 132 m² del 2021 resta distinto.
 - A **Costarainera** il registro e il 2021 concordano sul foglio III per 257, 274, 329 e 331–335. Le pagine 344 e 345 permettono di superare l’ambiguità dei segni di ripetizione del 2013. Per il V/504 il carico d’impianto e il 2013 concordano, manca il riscontro del 2021.
@@ -78,7 +100,7 @@ La tabella seguente conserva il conteggio dei soli inventari, prima del confront
 I bordi turchesi riprendono le geometrie della [base catastale attuale](https://www.agenziaentrate.gov.it/portale/cartografia-catastale-wfs), Agenzia delle Entrate, CC BY 4.0. Si è richiesto che territorio, foglio e numero ricorrano nelle quattro edizioni e nella base attuale. Le superfici e le colture possono essere cambiate. Il risultato è un confronto per identificativo, senza garanzia di continuità catastale.
 
 - **Lingueglietta**. Il 73 compare sotto il foglio 4 nel 2013 e sotto il 3 negli elenchi successivi. Il livello degli inventari lascia la riga sospesa. Il livello del registro mostra il riferimento storico al foglio 4.
-- **Costarainera**. Per 257, 274, 329 e 331–335 il foglio 1 del 2013 differisce dal 3 delle edizioni successive. Il 770 passa dal 5 al 4 negli elenchi. Il 504 e il 769 non trovano riscontro negli elenchi successivi. La partita 344 consente nove confronti, riportati nel livello separato. Per la 2354 non sono documentati né rettifica né frazionamento.
+- **Costarainera**. Per 257, 274, 329 e 331–335 il foglio 1 del 2013 differisce dal 3 delle edizioni successive. Il 770 passa dal 5 al 4 negli elenchi. Il 504 e il 769 non trovano riscontro negli elenchi successivi. La partita 344 consente nove confronti, riportati nel livello separato. La ricerca diretta per la 2354 ha dato riscontro per IV/770.
 - **San Lorenzo al Mare**. Le dieci righe del 2013 si ritrovano sotto lo stesso numero di foglio e mappale. Non si trasferisce la partita agli altri beni comparsi dopo il 2013.
 
 Le due partite di Lingueglietta hanno mappali che soddisfano anche la [prova stradale](CONFINI.md) per Caberta, Libago e Pian del Go. I numeri 113 e 269 del foglio 4 soddisfano pure il criterio dei due fronti usato per Seghizzi. La presenza dei beni nell’inventario provinciale **non** era un requisito dell’atto antico. Gli incroci servono a ispezionare i dati e non restringono da soli la ricerca.

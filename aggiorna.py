@@ -73,6 +73,7 @@ def generate(page, database=DATABASE):
         partitari = rows(db,'partitari','fid')
         riscontri = rows(db,'riscontri_registro','fid')
         volture = rows(db,'volture','fid')
+        integrazioni = rows(db,'beni_documentati','fid')
         ricerche = rows(db,'ricerche','chiave')
     finally:
         db.close()
@@ -269,7 +270,7 @@ def generate(page, database=DATABASE):
                 'Controllare il partitario '+z['registro'])
     # Le pagine indicano i registri effettivamente consultati. La partita è
     # la chiave dell'inventario provinciale e può differire dalla pagina.
-    gruppi = {(v['ambito'],v['partita']) for v in cat}
+    gruppi = {(v['ambito'],v['partita']) for v in cat+integrazioni}
     stati = {}
     documentati = set()
     for v in volture:
@@ -283,7 +284,7 @@ def generate(page, database=DATABASE):
             require(not (v['mappali'] or v['foglio'] or v['numero'] or v['data_nota'])
                     and v['partita']==v['pagine'], 'Ricerca senza scheda '+str(key))
             continue
-        require(v['tipo'] in ('Voltura','Impianto','Variazione','Revisione')
+        require(v['tipo'] in ('Voltura','Impianto','Variazione','Revisione','Visura storica')
                 and v['foglio'].isdigit() and re.fullmatch(r'\d+(?: \d+)*',v['mappali']),
                 'Riga del registro da rivedere '+str(key))
         for nm in v['mappali'].split():
@@ -306,6 +307,23 @@ def generate(page, database=DATABASE):
         usati.add(codice)
         confronto.append(v)
         riferimenti.append(dict(type='Feature',properties=v,geometry=sh.geometry.mapping(polygon(b,codice))))
+    immobili = []
+    altri = []
+    for z in integrazioni:
+        fg,nm,code=z['foglio'],z['mappale'],z['codice']
+        prefisso = next(a['code'] for a in core['archive'] if a['name']==z['ambito'])
+        require(code==prefisso+fg.zfill(4)+'00.'+nm and code in mappali and code not in usati
+                and z['partita'].isdigit() and z['url'].startswith('https://') and z['fonte'] and z['nota'],
+                'Controllare il riferimento aggiuntivo '+code)
+        require(not z['scheda'] or (z['scheda'] in used and z['localita']),
+                'Riferimento alla scheda non valido '+code)
+        key = z['ambito'],z['partita']
+        require(stati[key] or any(t[:4]==(*key,fg,nm) for t in documentati),
+                'Manca il riscontro catastale '+code)
+        usati.add(code)
+        area = polygon(z.pop('geom'),code)
+        altri.append(z)
+        immobili.append(dict(type='Feature',properties=z,geometry=sh.geometry.mapping(area)))
     # Campagne di confronto, ricalcolate dopo ciascuna modifica delle aree.
     # L'inclusione di un punto interno non attribuisce il nome al fondo.
     zone = [(f['properties']['id'],sh.geometry.shape(f['geometry'])) for f in features]
@@ -321,7 +339,11 @@ def generate(page, database=DATABASE):
         for ident, area in zone:
             if area.covers(punto):
                 vicinanze.append(dict(id=ident,partita=z['partita'],codice=z['codice']))
-    edition = dict(vicinanze=vicinanze,volture=volture,riscontri=confronto,nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
+    aggiunte = [dict(id=i,chiave=z['chiave'],nome=z['nome'],comune=z['comune'],settore=z['settore'],
+                     categoria=z['categoria'],dialetto='',varianti='',
+                     link='https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#'+i)
+                for i,z in changes.items() if i not in atlas]
+    edition = dict(beni=altri,vicinanze=vicinanze,volture=volture,riscontri=confronto,nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
                    ricostruzioni=prove,partite=cat,partitari=partitari,ricerche=indice)
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
@@ -333,13 +355,14 @@ def generate(page, database=DATABASE):
                  ',\n'.join(map(dump,geo_prove))+'\n]}\n').encode('utf8'),
              'dati/partite.csv':csvdata(cat,list(cat[0])),
              'dati/partite.geojson':(dump(dict(type='FeatureCollection',features=aree))+'\n').encode('utf8'),
+             'dati/beni_documentati.geojson':(dump(dict(type='FeatureCollection',features=immobili))+'\n').encode('utf8'),
              'dati/volture.csv':csvdata(volture,list(volture[0])),
              'dati/riscontri_registro.geojson':(dump(dict(type='FeatureCollection',features=riferimenti))+'\n').encode('utf8'),
              'dati/partitari.csv':csvdata(partitari,list(partitari[0])),
              'dati/ricerche.csv':csvdata(ricerche,list(ricerche[0])),
              'dati/nomi.csv':csvdata(names, list(names[0])),
              'dati/citazioni.csv':csvdata(citations,['chiave','sigla','anno','tipo','grafia','stato','nota','fonte','url']),
-             'dati/schede.csv':csvdata(links+nuove, list(links[0])),
+             'dati/schede.csv':csvdata(links+nuove+aggiunte, list(links[0])),
              'dati/varianti.csv':csvdata(varianti,list(varianti[0])),
              'dati/spoglio.csv':csvdata(spoglio,list(spoglio[0]))}
     print(len(features),'aree,',len(names),'nomi,',len(citations),'rimandi,',len(changes),'revisioni o aggiunte')
