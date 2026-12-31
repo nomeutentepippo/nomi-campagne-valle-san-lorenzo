@@ -8,6 +8,12 @@ La Provincia indica **sette numeri di partita del Catasto Terreni** in un invent
 
 Le 102 voci rimaste aperte comprendono 79 riferiti a Lingueglietta, 16 a Boscomare, 6 a Torre Paponi e uno a Civezza. Le 170 citazioni corrispondono a 154 sigle distinte di [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Per ogni nome la tabella **ricerche** seleziona un documento da cui iniziare e indica cosa cercare. La data è quella della scheda e può differire dalla data dell’atto richiamato.
 
+## Pietrabruna, Boscomare e Torre Paponi
+
+Nella [sezione B, foglio 6](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite-boscomare), le perizie del 2022 documentano le partite Terreni **1011** per il 465 e **615** per il 469 e il 1059. Sono tre ulteriori mappali. La [carta generale](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite) arriva a **62 mappali su 63 riferimenti**. Per il 1036, nella serie Fabbricati, si leggono le partite **433** e **1000435** e la voltura **4446/1999**. I dati sono separati dalle letture dei registri.
+
+[Fonti, pagine e differenze fra le sezioni](PIETRABRUNA.md) · [Cinque attestazioni](../dati/partite_perizie.csv) · [Piste senza partita](../dati/piste_terreni.csv)
+
 ## Civezza e ulteriori riscontri per immobile
 
 [Partita 95](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-95) · [Inventario di Civezza del 2024](https://www.comune.civezza.im.it/portals/1817/SiscomArchivio/8/IMMOBILI%202024.xlsx) · [Inventario del 2021](https://www.comune.civezza.im.it/portals/1817/SiscomArchivio/8/immobilicivezza2021.xlsx) · [Otto confronti in GeoJSON](../dati/beni_documentati.geojson)
@@ -28,7 +34,7 @@ La nota 12 del 27 agosto 1958 riguarda un’espropriazione, la 34 del 24 novembr
 
 **[Costarainera](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-2354)**. La ricerca per immobile ha restituito **IV/770, partita 2354, 51 m²**. Il foglio e la superficie concordano con il [2021, p. 4](https://www.provincia.imperia.it/sites/default/files/allegati/allegato/Tabella-terreni%20-01032021.pdf#page=4). La superficie grafica del contorno attuale risulta inferiore. Il 769 rimane sospeso. Non è stato acquisito un microfilm per la 2354.
 
-La carta aggiornata mostra **59 mappali su 60 riferimenti**. Ai 51 del confronto iniziale si aggiungono 6 terreni di Civezza, 1 di Cipressa e il 770 di Costarainera, già incluso nella serie del 2013. Il tratto arancione distingue gli otto confronti aggiunti. Il bilancio delle sole righe del 2013 è quindi 52 su 53. Nel registro di provenienza la chiave è la coppia territorio e partita. Il dato aggiuntivo di Cipressa riguarda esplicitamente un predecessore.
+Il confronto precedente alle perizie di Torre Paponi comprende **59 mappali su 60 riferimenti**. Ai 51 del confronto iniziale si aggiungono 6 terreni di Civezza, 1 di Cipressa e il 770 di Costarainera, già incluso nella serie del 2013. Il tratto arancione distingue gli otto confronti aggiunti. Il bilancio delle sole righe del 2013 è quindi 52 su 53. Nel registro di provenienza la chiave è la coppia territorio e partita. Il dato aggiuntivo di Cipressa riguarda esplicitamente un predecessore.
 
 ## Prima serie di ricerche sui numeri dell’inventario provinciale
 
@@ -42,9 +48,9 @@ Il 31 dicembre 2026 la ricerca gratuita per numero presso l’ufficio di Imperia
 | Cipressa | C718 A. La visura storica ha poi restituito la 1107 per XII/600. Per Piani Paorelli distinguere le due giurisdizioni di Cipressa e Costarainera. |
 | Lingueglietta | C718 B. Partite 760 e 1508. Per gli altri passaggi vedi le pagine della tabella seguente. |
 | Costarainera | D114. La 344 continua alle pp. 345 e 346. Nessun microfilm restituito per la 2354. |
-| Pietrabruna | G607 A. Manca il numero. |
-| Boscomare | G607 B. Manca il numero. L’estratto del catasto rustico del 1890 appartiene a un’altra serie. |
-| Torre Paponi | Nel menu di Pietrabruna figurano A e B. Verificare anzitutto Boscomare per il foglio B6 e l’intestazione storica per ogni bene. |
+| Pietrabruna | G607 A. [Elenco dei mappali da verificare](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#piste-pietrabruna). Manca il numero. |
+| Boscomare | G607 B. Partite 615 e 1011 attestate al foglio 6 per terreni di Torre Paponi. L’estratto del catasto rustico del 1890 appartiene a un’altra serie. |
+| Torre Paponi | [B6](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite-torre-paponi) per i lotti 28 e 29. [A7](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#piste-polveriera) per l’ex polveriera, dove il numero è da cercare. |
 | San Lorenzo al Mare | H957. Nessun microfilm restituito per 1818, 1781 e 1681. |
 
 Il modulo richiede il numero di partita e non consente di sfogliare i registri per territorio. Un esito negativo vale per il servizio online alla data della ricerca. Le voci senza numero non sono state considerate ricerche negative.

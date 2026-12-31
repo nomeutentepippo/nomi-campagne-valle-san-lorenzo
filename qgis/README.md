@@ -57,6 +57,13 @@ Le schede cartografiche della stessa grafia nello stesso territorio condividono 
 
 ## Partite e inventari
 
+Per Pietrabruna usa questi due livelli nel gruppo **Partite e inventari**. Sono entrambi in EPSG:4326. Consulta le [fonti delle perizie e degli atti](../fonti/PIETRABRUNA.md).
+
+- **partite_perizie** contiene una riga per ciascun riscontro di partita su un immobile a una data. Con `"catasto" = 'Terreni'` si vedono il 465 in blu e il 469 e il 1059 in verde. Con `"catasto" = 'Fabbricati'` si trovano due righe sullo stesso 1036 in viola. Per contare gli immobili usa i codici distinti. I metri quadrati letti nelle visure sono nel campo **mq**. Conserva lo scarto segnalato per il 1059.
+- **piste_terreni** raccoglie i riscontri privi di partita. Attiva il livello per vedere i perimetri tratteggiati. Con `"sezione" = 'A' AND "foglio" = '7'` puoi confrontare il deposito del 2004 e la perizia del 2022. Per le righe sospese filtra con `$geometry IS NULL`. Cerca le pagine nei campi **url**, **pagine** e **altra_fonte**.
+
+Per aggiungere un’attestazione copia la geometria del mappale da **particelle**, controlla il codice e compila serie, partita, data, fonte, pagina e URL. Il codice combina comune, sezione, foglio, due zeri e numero dopo il punto, per esempio `G607B000600.465`. Usa le date nel formato `AAAA-MM-GG`. Per un’eventuale voltura indica anche la data di acquisizione in **in_atti**. Salva le modifiche e riesegui `aggiorna.py` come indicato sopra. Il comando rigenera [CSV delle perizie](../dati/partite_perizie.csv), [GeoJSON delle perizie](../dati/partite_perizie.geojson), [CSV delle piste](../dati/piste_terreni.csv), [GeoJSON delle piste](../dati/piste_terreni.geojson) e la pagina. La carta web riusa i contorni della base per codice. Correggi le stime delle campagne nel livello **campagne**.
+
 Nel gruppo **Partite e inventari** attiva **partite** per vedere in turchese i mappali attuali concordi con gli inventari provinciali. La tabella comprende anche le righe sospese senza geometria. **partitari** contiene gli intervalli del Catasto Fabbricati. Sono due livelli di riferimento in sola lettura.
 
 Nello stesso gruppo, **riscontri_registro** mostra con tratteggio viola i dieci confronti aggiunti dopo la lettura delle schede catastali. La geometria attuale si riferisce ai campi **foglio** e **mappale**. Confronta **foglio_2013** e **foglio_2021** per capire la scelta. Mantieni questo livello separato dagli inventari e dai confini stimati delle campagne.

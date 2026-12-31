@@ -74,6 +74,8 @@ def generate(page, database=DATABASE):
         riscontri = rows(db,'riscontri_registro','fid')
         volture = rows(db,'volture','fid')
         integrazioni = rows(db,'beni_documentati','fid')
+        perizie = rows(db,'partite_perizie','fid')
+        piste = rows(db,'piste_terreni','fid')
         ricerche = rows(db,'ricerche','chiave')
     finally:
         db.close()
@@ -324,6 +326,41 @@ def generate(page, database=DATABASE):
         area = polygon(z.pop('geom'),code)
         altri.append(z)
         immobili.append(dict(type='Feature',properties=z,geometry=sh.geometry.mapping(area)))
+    # Gli allegati delle perizie possono descrivere più stati dello stesso
+    # immobile. Il codice del mappale da solo non identifica una partita.
+    allegati = []
+    chiavi = set()
+    for tabella, dati in [('partite_perizie', perizie), ('piste_terreni', piste)]:
+        elementi = []
+        for z in dati:
+            b = z.pop('geom')
+            sec, fg, nm, codice = (z[k] for k in ('sezione','foglio','mappale','codice'))
+            require(z['comune']=='Pietrabruna' and sec in ('A','B','') and
+                    fg.isdigit() and nm.isdigit() and z['fonte'] and z['nota'] and
+                    z['url'].startswith('https://') and
+                    all(not z.get(k) or z[k].startswith('https://') for k in ('altra_fonte','localita_url')),
+                    'Fonte incompleta in '+tabella+' '+codice)
+            g = None
+            if codice:
+                require(sec and codice=='G607'+sec+fg.zfill(4)+'00.'+nm and codice in mappali,
+                        'Controllare la sezione e il mappale '+codice)
+                g = sh.geometry.mapping(polygon(b,codice))
+            else:
+                require(not b, 'Contorno senza identificativo')
+            if tabella=='partite_perizie':
+                key = (z['catasto'],codice,z['data'],z['partita'])
+                require(codice and z['catasto'] in ('Terreni','Fabbricati') and
+                        z['partita'].isdigit() and z['pagine'] and z['evento'] and
+                        re.fullmatch(r'\d{4}-\d\d-\d\d', z['data']) and
+                        re.fullmatch(r'\d{4}-\d\d-\d\d', z['data_visura']) and
+                        (not z['voltura'] or z['in_atti']), 'Partita da documentare '+codice)
+            else:
+                require(z['gruppo'] in ('atti','piano','polveriera'), 'Gruppo sconosciuto')
+                key = (z['gruppo'],sec,fg,nm)
+            require(key not in chiavi, 'Ripetizione '+str(key))
+            chiavi.add(key)
+            elementi.append(dict(type='Feature',properties=z,geometry=g))
+        allegati.append((tabella,dati,elementi))
     # Campagne di confronto, ricalcolate dopo ciascuna modifica delle aree.
     # L'inclusione di un punto interno non attribuisce il nome al fondo.
     zone = [(f['properties']['id'],sh.geometry.shape(f['geometry'])) for f in features]
@@ -343,7 +380,7 @@ def generate(page, database=DATABASE):
                      categoria=z['categoria'],dialetto='',varianti='',
                      link='https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#'+i)
                 for i,z in changes.items() if i not in atlas]
-    edition = dict(beni=altri,vicinanze=vicinanze,volture=volture,riscontri=confronto,nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
+    edition = dict(perizie=perizie,piste=piste,beni=altri,vicinanze=vicinanze,volture=volture,riscontri=confronto,nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
                    ricostruzioni=prove,partite=cat,partitari=partitari,ricerche=indice)
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
@@ -365,6 +402,10 @@ def generate(page, database=DATABASE):
              'dati/schede.csv':csvdata(links+nuove+aggiunte, list(links[0])),
              'dati/varianti.csv':csvdata(varianti,list(varianti[0])),
              'dati/spoglio.csv':csvdata(spoglio,list(spoglio[0]))}
+    for tabella, dati, elementi in allegati:
+        files['dati/'+tabella+'.csv'] = csvdata(dati,list(dati[0]))
+        files['dati/'+tabella+'.geojson'] = ('{"type":"FeatureCollection","features":[\n'+
+            ',\n'.join(map(dump,elementi))+'\n]}\n').encode('utf8')
     print(len(features),'aree,',len(names),'nomi,',len(citations),'rimandi,',len(changes),'revisioni o aggiunte')
     return files
 
