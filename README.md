@@ -6,6 +6,12 @@ La carta si apre su Civezza e comprende anche Cipressa, Costarainera, Pietrabrun
 
 Seleziona un nome sulla carta o nell’elenco per consultare le fonti della scheda. In **Livelli e legenda** puoi attivare i nomi in dialetto dove disponibili, sovrapporre i fogli catastali e, ingrandendo la carta, interrogare le singole particelle.
 
+## Proponi un nome
+
+Chi riceve un invito può usare la [sezione dei contributi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/contributi/) per indicare un mappale o un foglio e proporre un nome, anche in dialetto. La proposta è cifrata nel browser. Su GitHub restano visibili il profilo di chi apre l’issue, la data e il testo cifrato. È anche possibile consegnare privatamente il file cifrato. Solo il curatore decide cosa pubblicare.
+
+[Istruzioni per gli invitati e il curatore](contributi/README.md) · [Quaderno riservato](https://contributi-valle-san-lorenzo.leonardo-7645.chatgpt.site)
+
 ## Partite e volture
 
 [**Torre Paponi, foglio 6 di Boscomare**](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite-boscomare) · [Pietrabruna, sezione A](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#piste-pietrabruna) · [Perizie e atti pubblici](fonti/PIETRABRUNA.md)

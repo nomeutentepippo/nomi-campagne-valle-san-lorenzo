@@ -382,6 +382,20 @@ def generate(page, database=DATABASE):
                 for i,z in changes.items() if i not in atlas]
     edition = dict(perizie=perizie,piste=piste,beni=altri,vicinanze=vicinanze,volture=volture,riscontri=confronto,nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
                    ricostruzioni=prove,partite=cat,partitari=partitari,ricerche=indice)
+    # Il modulo è incluso anche nella copia offline. Le proposte arrivate
+    # tramite GitHub rimangono esterne all'edizione cartografica.
+    apertura = '// inizio modulo contributi\n'
+    chiusura = '// fine modulo contributi\n'
+    require(end.count(apertura)==1 and end.count(chiusura)==1, 'Verifica modulo contributi')
+    modulo = (ROOT/'contributi/contributi.js').read_text('utf8').rstrip()
+    end = end.split(apertura)[0]+apertura+modulo+'\n'+chiusura+end.split(chiusura)[1]
+    suggeriti = json.loads((ROOT/'dati/suggerimenti.json').read_text('utf-8-sig'))
+    require(isinstance(suggeriti,list), 'Elenco suggerimenti non valido')
+    for proposta in suggeriti:
+        require(isinstance(proposta,dict) and set(proposta)=={'nome','codice'} and
+                isinstance(proposta['nome'],str) and 0<len(proposta['nome'].strip())<=90 and
+                (proposta['codice'] in core['sheets'] or (proposta['codice'] in mappali and
+                proposta['codice'].split('.')[-1].isdigit())), 'Verificare il suggerimento e il luogo')
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
              'dati/campagne.geojson':('{"type":"FeatureCollection","features":[\n'+

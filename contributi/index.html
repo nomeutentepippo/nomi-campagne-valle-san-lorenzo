@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Contribuisci · Atlante della Valle del San Lorenzo</title>
+<style>body{margin:0}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style></head>
+<body><iframe id="atlante" title="Inserimento dei nomi rurali" allow="clipboard-write"></iframe>
+<noscript>Per inserire un contributo devi attivare JavaScript.</noscript>
+<script>
+const frame=document.getElementById('atlante');
+frame.src='../'+(location.hash.startsWith('#invito=')?location.hash:'#contribuisci');
+addEventListener('message',e=>{
+ if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data==='valle-fine')history.replaceState(null,'',location.pathname)
+});
+</script></body></html>
