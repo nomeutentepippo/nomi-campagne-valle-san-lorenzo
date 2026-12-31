@@ -32,6 +32,14 @@ Apri la tabella **nomi**, seleziona il nome nel territorio giusto e passa alla v
 
 Per esempio [Fascei](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#C718-085) ha un [rinvio del 1835 al notaio Berardi](https://nomeutentepippo.github.io/carte-della-valle/#scheda/038.87.4). Per [Poggi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#C755-023) il riferimento è al [racconto che cita N0421.1](https://nomeutentepippo.github.io/carte-della-valle/#storia/60). Ciò spiega i due tipi di collegamento.
 
+### Registrare un nome senza localizzazione
+
+Aggiungi in **nomi** una chiave univoca con prefisso `DOC-`, per esempio `DOC-C-ESEMPIO`. Inserisci il nome, il territorio di ricerca e lo stato. Collega almeno una riga di **citazioni**. Per i nomi delle frazioni usa esattamente **Lingueglietta**, **Torre Paponi** o **Boscomare**. Conserva la grafia della fonte comprese le parentesi di lettura. Usa **Nella rubrica** per un titolo redazionale. Lascia vuota l’etimologia se non hai una fonte.
+
+Il programma crea una voce consultabile nell’atlante per ogni chiave `DOC-`. La tabella **schede** nel GeoPackage conserva la corrispondenza delle sole schede di partenza. L’esportazione [schede.csv](../dati/schede.csv) comprende anche quelle documentarie. Se si individua un terreno, crea in **campagne** un’area con un proprio ID `ADD-` e la stessa chiave `DOC-`. Conserva la testimonianza originaria con il suo identificativo.
+
+Per controllare rimandi, grafie, corrispondenze dubbie ed esiti negativi consulta la [guida alle fonti](../fonti/README.md). Conserva la cartella **fonti** accanto a **dati** quando copi il progetto.
+
 ### Criteri e limiti della prima edizione
 
 La ricognizione ha interessato gli estratti pubblici di [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/) e i riferimenti delle storie. Abbiamo cercato nomi e varianti negli estratti, circoscritto gli omonimi per territorio e registro dove possibile e conservato come possibili i confronti più incerti. Per esempio, per Briga e Gombetto abbiamo utilizzato i registri 028 e 057 della chiesa di San Bernardo a Boscomare. Le grafie raccolte servono da indizi per la ricerca. Il repertorio è selettivo e non sostituisce la verifica dei documenti integrali. L’assenza di rimandi non prova che il nome manchi negli atti.

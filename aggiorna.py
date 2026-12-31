@@ -113,15 +113,60 @@ def generate(page, database=DATABASE):
             changes[i] = dict(z, g=geom, pos=[p.y,p.x], modificata=modified)
         features.append(dict(type='Feature', geometry=geom, properties=dict(z,modificata=modified)))
     require(expected<=used, 'Mancano aree di partenza '+str(sorted(expected-used)))
+    # Una scheda documentaria può precedere di anni la prima localizzazione.
+    comuni = {s:s for s in core['towns']}
+    comuni.update({'Lingueglietta':'Cipressa','Torre Paponi':'Pietrabruna','Boscomare':'Pietrabruna'})
+    nuove = []
+    for k,rec in lex.items():
+        if not k.startswith('DOC-'):
+            continue
+        settore = rec['territorio']
+        require(k not in lookup and settore in comuni and rec['documenti'], 'Scheda documentaria non valida '+k)
+        lookup[k] = k
+        nuove.append(dict(id=k,chiave=k,nome=rec['nome'],comune=comuni[settore],settore=settore,
+                          categoria='Da localizzare',dialetto='',varianti='',
+                          link='https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#'+k))
     require(lex.keys()==set(lookup.values()), 'Nomi senza scheda o area '+str(lex.keys()-set(lookup.values())))
-    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes)
+    with (ROOT/'fonti/unita.csv').open(encoding='utf-8-sig',newline='') as f:
+        unita = list(csv.DictReader(f))
+    require(len({u['sigla'] for u in unita})==len(unita), 'Sigle duplicate nello spoglio')
+    for u in unita:
+        require(u['url'].startswith('https://nomeutentepippo.github.io/carte-della-valle/#'),
+                'Controllare il riferimento '+u['sigla'])
+    rimandi = {}
+    varianti = []
+    for c in citations:
+        rimandi.setdefault(c['sigla'],[]).append(c)
+        k = c['chiave']
+        varianti.append(dict(chiave=k,nome=lex[k]['nome'],ambito=lex[k]['territorio'],forma=c['grafia'],
+                         origine=c['tipo'],stato=c['stato'],riferimento=c['sigla'],url=c['url']))
+    for s in links:
+        for dial in s['dialetto'].split(' · '):
+            if dial:
+                varianti.append(dict(chiave=s['chiave'],nome=s['nome'],ambito=s['settore'],forma=dial,
+                                 origine='Forma locale della carta',stato='Vedi scheda',
+                                 riferimento=s['id'],url=s['link']))
+    varianti.sort(key=lambda x:(x['ambito'],x['nome'],x['forma'].casefold(),x['riferimento']))
+    spoglio = []
+    for u in unita:
+        sig = u['sigla']
+        refs = rimandi.get(sig,[])
+        require(refs or u['nota'], 'Manca l’esito di '+sig)
+        spoglio.append(dict(u,chiavi=' | '.join(c['chiave'] for c in refs),
+                        nomi=' | '.join(lex[c['chiave']]['nome'] for c in refs),
+                        grafie=' | '.join(c['grafia'] for c in refs),
+                        stati=' | '.join(c['stato'] for c in refs),
+                        nota='' if refs else u['nota']))
+    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio)
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
              'dati/campagne.geojson':('{"type":"FeatureCollection","features":[\n'+
                  ',\n'.join(map(dump,features))+'\n]}\n').encode('utf8'),
              'dati/nomi.csv':csvdata(names, list(names[0])),
              'dati/citazioni.csv':csvdata(citations,['chiave','sigla','anno','tipo','grafia','stato','nota','fonte','url']),
-             'dati/schede.csv':csvdata(links, list(links[0]))}
+             'dati/schede.csv':csvdata(links+nuove, list(links[0])),
+             'dati/varianti.csv':csvdata(varianti,list(varianti[0])),
+             'dati/spoglio.csv':csvdata(spoglio,list(spoglio[0]))}
     print(len(features),'aree,',len(names),'nomi,',len(citations),'rimandi,',len(changes),'revisioni o aggiunte')
     return files
 
