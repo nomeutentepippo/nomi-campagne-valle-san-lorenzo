@@ -6,6 +6,14 @@ La carta si apre su Civezza e comprende anche Cipressa, Costarainera, Pietrabrun
 
 Seleziona un nome sulla carta o nell’elenco per consultare le fonti della scheda. In **Livelli e legenda** puoi attivare i nomi in dialetto dove disponibili, sovrapporre i fogli catastali e, ingrandendo la carta, interrogare le singole particelle.
 
+### Confrontare i confini con le immagini
+
+Apri [la vista Satellite](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/?base=satellite) oppure seleziona **Livelli e legenda → Sfondo → Satellite**. Attiva **Singole particelle** e ingrandisci fino a vedere i contorni bianchi. Seleziona un terreno e alterna **Rilievo** e **Satellite** per confrontare lo stesso mappale. [Prova a Torre Paponi sul mappale 465 del foglio B6](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/?base=satellite#mappale-G607B000600.465).
+
+Alla scala della valle appare il mosaico satellitare [Sentinel-2 del 2025](https://cloudless.eox.at/) di [EOX IT Services GmbH](https://eox.at/) tramite [EOX::Maps](https://maps.eox.at/) (Contains modified Copernicus Sentinel data 2025). Ingrandendo, dal livello 13,5, la carta passa all’[ortofoto aerea © AGEA del 2022](https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/geoportale/?id=2555), distribuita da [Regione Liguria via WMS](https://geoservizi.regione.liguria.it/geoserver/M2555/wms?service=WMS&request=GetCapabilities). L’anno varia quindi con la scala. L’immagine aiuta a riconoscere fasce, strade e corsi d’acqua. Sono possibili scarti con il catasto attuale e i limiti storici restano da documentare.
+
+I servizi esterni ricevono le richieste per la zona visualizzata solo quando scegli la vista fotografica. La pagina non incorpora copie delle fotografie. Se le immagini non sono disponibili, torna al rilievo. Per aggiornare le fonti modifica [sfondi.js](sfondi.js) e rigenera la pagina con `python aggiorna.py`.
+
 ## Proponi un nome
 
 Chi riceve un invito può usare la [sezione dei contributi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/contributi/) per indicare un mappale o un foglio e proporre un nome, anche in dialetto. La proposta è cifrata nel browser. Su GitHub restano visibili il profilo di chi apre l’issue, la data e il testo cifrato. È anche possibile consegnare privatamente il file cifrato. Solo il curatore decide cosa pubblicare.
@@ -66,4 +74,4 @@ Questa ricognizione è aperta a revisioni. I perimetri non hanno valore probator
 
 La carta usa dati di [Regione Liguria](https://dati.regione.liguria.it/it/dataset/ds-289), [ANNCSU](https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/Accedi-ai-servizi-di-dowload-massivo-in-Open-data/), [ISTAT](https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/) e [Agenzia delle Entrate, cartografia catastale WFS](https://www.agenziaentrate.gov.it/portale/cartografia-catastale-wfs) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Viabilità e corsi d’acqua © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Rilievo elaborato dai dati altimetrici [Mapzen Terrain Tiles](https://www.mapzen.com/blog/terrain-tile-service/). La licenza di [Leaflet](https://leafletjs.com/) è inclusa nella pagina.
 
-La pagina contiene la cartografia e i dati necessari alla consultazione. Puoi scaricare `index.html` e aprirlo nel browser anche senza rete. I collegamenti alle fonti richiedono Internet.
+La pagina contiene la cartografia e i dati necessari alla consultazione. Puoi scaricare `index.html` e aprirlo nel browser anche senza rete. La vista Satellite e i collegamenti alle fonti richiedono Internet.

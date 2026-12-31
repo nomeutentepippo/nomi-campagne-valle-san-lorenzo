@@ -384,11 +384,12 @@ def generate(page, database=DATABASE):
                    ricostruzioni=prove,partite=cat,partitari=partitari,ricerche=indice)
     # Il modulo è incluso anche nella copia offline. Le proposte arrivate
     # tramite GitHub rimangono esterne all'edizione cartografica.
-    apertura = '// inizio modulo contributi\n'
-    chiusura = '// fine modulo contributi\n'
-    require(end.count(apertura)==1 and end.count(chiusura)==1, 'Verifica modulo contributi')
-    modulo = (ROOT/'contributi/contributi.js').read_text('utf8').rstrip()
-    end = end.split(apertura)[0]+apertura+modulo+'\n'+chiusura+end.split(chiusura)[1]
+    for nome, percorso in [('sfondi','sfondi.js'), ('contributi','contributi/contributi.js')]:
+        apertura = f'// inizio modulo {nome}\n'
+        chiusura = f'// fine modulo {nome}\n'
+        require(end.count(apertura)==1 and end.count(chiusura)==1, 'Verifica modulo '+nome)
+        modulo = (ROOT/percorso).read_text('utf8').rstrip()
+        end = end.split(apertura)[0]+apertura+modulo+'\n'+chiusura+end.split(chiusura)[1]
     suggeriti = json.loads((ROOT/'dati/suggerimenti.json').read_text('utf-8-sig'))
     require(isinstance(suggeriti,list), 'Elenco suggerimenti non valido')
     for proposta in suggeriti:

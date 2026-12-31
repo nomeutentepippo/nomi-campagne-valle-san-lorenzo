@@ -4,6 +4,15 @@
 
 Nella [carta pubblica](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/), apri una voce e scegli **Modifica in QGIS** per conoscere l’ID della geometria e la chiave del nome. Ad esempio, a Civezza le due letture di Poggi hanno ID diversi e condividono la chiave `C755-023`.
 
+## Aggiungere lo sfondo fotografico
+
+Con **Valle.qgz** aperto, trascina [Sfondi.qlr](Sfondi.qlr) nella finestra di QGIS e sposta il gruppo **Sfondi online** in fondo al pannello **Layer**, sotto i vettori. È facoltativo e richiede Internet. I due sfondi si escludono a vicenda. In QGIS scegli a mano quale mostrare.
+
+- **Ortofoto AGEA 2022 · Regione Liguria** è attivo all’importazione. Per confrontare fasce e margini con i mappali attiva **particelle** e ingrandisci. [Ortofoto © AGEA 2022](https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/geoportale/?id=2555), [WMS di Regione Liguria](https://geoservizi.regione.liguria.it/geoserver/M2555/wms?service=WMS&request=GetCapabilities), livello `L10401`.
+- **Satellite Sentinel-2 · 2025** offre la panoramica. [EOxCloudless](https://cloudless.eox.at/) by [EOX IT Services GmbH](https://eox.at/) (Contains modified Copernicus Sentinel data 2025) via [EOX::Maps](https://maps.eox.at/).
+
+Il file contiene solo le connessioni e i crediti. Il progetto distribuito resta utilizzabile offline senza aggiungere il gruppo. Le immagini risalgono ad anni diversi e possono presentare scarti rispetto alle geometrie catastali. Prima di correggere un confine, verifica anche le altre fonti.
+
 ## Spostare un confine
 
 1. Fai una copia della cartella prima di iniziare. Nel pannello **Layer** seleziona **campagne** e apri la tabella degli attributi con F6. Con **Seleziona per espressione** prova `"id" = 'C755-008'` per Campi a Civezza. Usa **Zoom alla selezione**.
