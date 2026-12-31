@@ -6,6 +6,12 @@ La carta si apre su Civezza e comprende anche Cipressa, Costarainera, Pietrabrun
 
 Seleziona un nome sulla carta o nell’elenco per consultare le fonti della scheda. In **Livelli e legenda** puoi attivare i nomi in dialetto dove disponibili, sovrapporre i fogli catastali e, ingrandendo la carta, interrogare le singole particelle.
 
+## Civezza
+
+[I sette nomi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#sette) raccoglie le schede rimaste senza posizione nella prima ricognizione. Il contorno azzurro di [Valle Inferno](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#C755-081) segue lo spartiacque del [bacino 689 della Regione Liguria](https://srvcarto.regione.liguria.it/geoviewer2/pages/apps/geoportale/index.html?id=2542). L’area comprende anche parte di Imperia e San Lorenzo al Mare. L’estensione della campagna omonima resta da documentare.
+
+Il filtro [Nuovi riscontri](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#riscontri) riunisce le schede aggiunte o riviste nella seconda ricognizione. In una scheda con il punto interrogativo, il segno color ambra indica un luogo utile alla ricerca. Per esempio, a Ciaparin corrisponde una fermata oltre il confine comunale. Il tratteggio ocra lungo la [Strada de Mùrtè](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#C755-186) indica un tratto probabile.
+
 ## Come interpretare i confini
 
 Le aree verdi tratteggiate sono stime basate sulla vicinanza delle particelle ai riferimenti disponibili. I contorni blu individuano i mappali ricondotti ai documenti. Le schede segnalano i casi dubbi. Il territorio rurale di una frazione può estendersi oltre l’abitato censito. La ripartizione tra Boscomare e Torre Paponi resta ipotetica.
