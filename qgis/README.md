@@ -55,6 +55,12 @@ La ricognizione ha interessato gli estratti pubblici di [Carte della Valle](http
 
 Le schede cartografiche della stessa grafia nello stesso territorio condividono una chiave, senza distinguere maiuscole e minuscole. Conservano ciascuna la geometria e le fonti originali. Grafie diverse possono rinviare allo stesso documento. Gli estratti possono contenere date incerte o riferire un evento anteriore a quello registrato. Nelle note linguistiche il dizionario documenta il vocabolo, mentre l’attribuzione locale va provata separatamente.
 
+## Partite e inventari
+
+Nel gruppo **Partite e inventari** attiva **partite** per vedere in turchese i mappali attuali concordi con gli inventari provinciali. La tabella comprende anche le righe sospese senza geometria. **partitari** contiene gli intervalli del Catasto Fabbricati. Sono due livelli di riferimento in sola lettura.
+
+In **ricerche** seleziona la riga con la chiave del toponimo. Verifica prima la pista e il riferimento alla fonte. Registra eventuali numeri in **partita** e gli estremi in **voltura** solo dopo la lettura del documento. In **prova** indica serie, comune e sezione, registro, carta o fotogramma, data e motivazione del collegamento. I campi pubblicati sono testuali. Non inserirvi informazioni personali contemporanee. Se cambiano anche i confini, aggiorna separatamente **ricostruzioni**. Consulta [fonti e cautele](../fonti/PARTITE.md).
+
 ## File e pubblicazione
 
 | File | Contenuto |

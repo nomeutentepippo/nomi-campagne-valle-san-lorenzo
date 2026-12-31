@@ -6,6 +6,12 @@ La carta si apre su Civezza e comprende anche Cipressa, Costarainera, Pietrabrun
 
 Seleziona un nome sulla carta o nell’elenco per consultare le fonti della scheda. In **Livelli e legenda** puoi attivare i nomi in dialetto dove disponibili, sovrapporre i fogli catastali e, ingrandendo la carta, interrogare le singole particelle.
 
+## Partite e volture
+
+[Apri i mappali delle sette partite](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite) · [Piste per 102 nomi](dati/ricerche.csv) · [Partitari dei fabbricati](dati/partitari.csv) · [Fonti e limiti](fonti/PARTITE.md)
+
+L’inventario provinciale del 2013 fornisce 53 riferimenti a mappali. In turchese sono visibili i 41 che trovano riscontro negli elenchi successivi e nella base attuale. Le partite restano da consultare direttamente. I 102 nomi conservano gli indizi per proseguire la ricerca, compresi [33 rinvii all’indice notarile](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#repertori).
+
 ## Dai confini degli atti alle mappe catastali
 
 [15 proposte sulla carta](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#ricostruzioni) · [117 schede](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#nuove) · [9 prove sui mappali](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#prove) · [Fonti e metodo](fonti/CONFINI.md)
@@ -22,7 +28,7 @@ Estrai lo ZIP e apri **qgis/Valle.qgz**. Attiva la matita su **campagne** per co
 
 [Indice dello spoglio](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#spoglio) · [Atti e attestazioni notarili](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#diretti) · [Nomi da fonti scritte](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#nuove) · [Metodo e verifiche](fonti/README.md)
 
-Le 597 schede di partenza e le 117 voci documentarie rimandano a 525 nomi distinti per ambito. Sono disponibili 92 note linguistiche o storiche e 837 collegamenti fra 170 nomi e 665 riferimenti distinti su [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Più registrazioni possono dipendere dal medesimo atto. Un’attestazione non prova da sola l’estensione della campagna.
+Le 597 schede di partenza e le 117 voci documentarie rimandano a 525 nomi distinti per ambito. Sono disponibili 92 note linguistiche o storiche e 838 collegamenti fra 171 nomi e 665 riferimenti distinti su [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Più registrazioni possono dipendere dal medesimo atto. Un’attestazione non prova da sola l’estensione della campagna.
 
 Per cercare in tutti i comuni scegli **Valle intera**. Puoi digitare una grafia come «Chian del Bò» o una sigla come «N0421.1». Apri **Archivio → Carte della Valle** per controllare anche gli esiti senza identificazione. Nelle schede usa **Altri nomi nelle stesse fonti** per confrontare i toponimi menzionati insieme.
 

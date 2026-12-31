@@ -69,6 +69,9 @@ def generate(page, database=DATABASE):
         areas = rows(db,'campagne','id')
         confronti = rows(db,'ricostruzioni','chiave')
         tratti = rows(db,'tracce','chiave,fid')
+        partite = rows(db,'partite','fid')
+        partitari = rows(db,'partitari','fid')
+        ricerche = rows(db,'ricerche','chiave')
     finally:
         db.close()
     lex = {}
@@ -217,7 +220,53 @@ def generate(page, database=DATABASE):
     for s in nuove:
         if s['chiave'] in prove:
             s['categoria'] = prove[s['chiave']]['esito']
-    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,ricostruzioni=prove)
+    # Le numerazioni dei due catasti restano separate. Una partita inventariata
+    # non attribuisce da sola un fondo a una voce dell'atlante.
+    indice = {}
+    for z in ricerche:
+        k = z['chiave']
+        require(k in prove and k not in indice and z['nome']==prove[k]['nome'] and
+                z['ambito']==prove[k]['ambito'] and z['pista'], 'Indizio non coerente '+k)
+        require(any(c['sigla']==z['sigla'] and c['url']==z['fonte'] and c['anno']==z['data_scheda']
+                    for c in lex[k]['documenti']), 'Controllare la fonte '+k)
+        if z['numero_generale'] or z['notaio']:
+            require(z['numero_generale'].isdigit() and z['notaio'] and
+                    z['inventario'].startswith('https://archiviodistatoimperia.cultura.gov.it/'),
+                    'Verificare il rinvio notarile '+k)
+        if z['partita'] or z['voltura']:
+            require(z['prova'], 'Citare la fonte della partita o voltura di '+k)
+        indice[k] = z
+    cat = []
+    aree = []
+    visti = set()
+    for z in partite:
+        b = z.pop('geom')
+        fg, nm = z['foglio_2013'], z['mappale']
+        idp = (z['ambito'], z['partita'], fg, nm)
+        require(idp not in visti and z['partita'].isdigit() and fg.isdigit() and nm.isdigit(),
+                'Controllare la riga di inventario '+str(idp))
+        visti.add(idp)
+        require(all(z[u].startswith('https://www.provincia.imperia.it/') for u in ('fonte_2013','fonte_2021')),
+                'Controllare gli inventari provinciali')
+        g = None
+        if z['esito']=='Concorde':
+            prefix = next(a['code'] for a in core['archive'] if a['name']==z['ambito'])
+            code = prefix+fg.zfill(4)+'00.'+nm
+            require(code==z['codice'] and code in mappali and fg==z['foglio_2021'],
+                    'Mappale incongruente '+code)
+            g = sh.geometry.mapping(polygon(b, code))
+        else:
+            require(not b and not z['codice'] and fg!=z['foglio_2021'] and
+                    z['esito']==('Foglio diverso' if z['foglio_2021'] else 'Senza riscontro'),
+                    'Sospendere la localizzazione di '+str(idp))
+        cat.append(z)
+        aree.append(dict(type='Feature',properties=z,geometry=g))
+    for z in partitari:
+        require(z['fonte'].startswith('https://archiviodistatoimperia.cultura.gov.it/') and
+                0<int(z['da'])<=int(z['a']) and z['registro'].isdigit(),
+                'Controllare il partitario '+z['registro'])
+    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
+                   ricostruzioni=prove,partite=cat,partitari=partitari,ricerche=indice)
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
              'dati/campagne.geojson':('{"type":"FeatureCollection","features":[\n'+
@@ -226,6 +275,10 @@ def generate(page, database=DATABASE):
              'dati/ricostruzioni.csv':csvdata(schede_prove,list(schede_prove[0])),
              'dati/ricostruzioni.geojson':('{"type":"FeatureCollection","features":[\n'+
                  ',\n'.join(map(dump,geo_prove))+'\n]}\n').encode('utf8'),
+             'dati/partite.csv':csvdata(cat,list(cat[0])),
+             'dati/partite.geojson':(dump(dict(type='FeatureCollection',features=aree))+'\n').encode('utf8'),
+             'dati/partitari.csv':csvdata(partitari,list(partitari[0])),
+             'dati/ricerche.csv':csvdata(ricerche,list(ricerche[0])),
              'dati/nomi.csv':csvdata(names, list(names[0])),
              'dati/citazioni.csv':csvdata(citations,['chiave','sigla','anno','tipo','grafia','stato','nota','fonte','url']),
              'dati/schede.csv':csvdata(links+nuove, list(links[0])),
