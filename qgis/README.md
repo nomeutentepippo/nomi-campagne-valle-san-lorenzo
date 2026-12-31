@@ -59,6 +59,12 @@ Le schede cartografiche della stessa grafia nello stesso territorio condividono 
 
 Nel gruppo **Partite e inventari** attiva **partite** per vedere in turchese i mappali attuali concordi con gli inventari provinciali. La tabella comprende anche le righe sospese senza geometria. **partitari** contiene gli intervalli del Catasto Fabbricati. Sono due livelli di riferimento in sola lettura.
 
+Nello stesso gruppo, **riscontri_registro** mostra con tratteggio viola i dieci confronti aggiunti dopo la lettura delle schede catastali. La geometria attuale si riferisce ai campi **foglio** e **mappale**. Confronta **foglio_2013** e **foglio_2021** per capire la scelta. Mantieni questo livello separato dagli inventari e dai confini stimati delle campagne.
+
+Per consultare o integrare le letture apri la tabella **volture**. Filtra per esempio con `"ambito" = 'Lingueglietta' AND "partita" = '1508'`. La partita di riferimento è quella dell’inventario, **pagine** elenca le schede effettivamente lette o il numero cercato. Inserisci una riga per foglio e movimento. Separa i numeri dei mappali e delle pagine con uno spazio. Le pagine dei passaggi verificati seguono l’ordine dello scarico e del carico. Usa il tipo **Voltura**, **Impianto**, **Variazione** o **Revisione**, riporta la data o il solo anno leggibile e indica la fonte e la data di consultazione in formato AAAA-MM-GG. Il tipo **Ricerca** è riservato ai numeri senza immagine. Sostituisci quella riga quando la scheda diventa disponibile. Non includere nominativi o identificativi delle richieste.
+
+Il comando di esportazione rigenera [volture.csv](../dati/volture.csv) e [riscontri_registro.geojson](../dati/riscontri_registro.geojson). Per ogni particella documentata confronta un punto interno con le aree di **campagne**. Il collegamento che appare nella mappa è un confronto spaziale e viene ricalcolato anche dopo una modifica dei perimetri. Vedi le [fonti e le letture](../fonti/PARTITE.md).
+
 In **ricerche** seleziona la riga con la chiave del toponimo. Verifica prima la pista e il riferimento alla fonte. Registra eventuali numeri in **partita** e gli estremi in **voltura** solo dopo la lettura del documento. In **prova** indica serie, comune e sezione, registro, carta o fotogramma, data e motivazione del collegamento. I campi pubblicati sono testuali. Non inserirvi informazioni personali contemporanee. Se cambiano anche i confini, aggiorna separatamente **ricostruzioni**. Consulta [fonti e cautele](../fonti/PARTITE.md).
 
 ## File e pubblicazione

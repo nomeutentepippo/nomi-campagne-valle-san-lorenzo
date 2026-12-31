@@ -71,6 +71,8 @@ def generate(page, database=DATABASE):
         tratti = rows(db,'tracce','chiave,fid')
         partite = rows(db,'partite','fid')
         partitari = rows(db,'partitari','fid')
+        riscontri = rows(db,'riscontri_registro','fid')
+        volture = rows(db,'volture','fid')
         ricerche = rows(db,'ricerche','chiave')
     finally:
         db.close()
@@ -265,7 +267,61 @@ def generate(page, database=DATABASE):
         require(z['fonte'].startswith('https://archiviodistatoimperia.cultura.gov.it/') and
                 0<int(z['da'])<=int(z['a']) and z['registro'].isdigit(),
                 'Controllare il partitario '+z['registro'])
-    edition = dict(nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
+    # Le pagine indicano i registri effettivamente consultati. La partita è
+    # la chiave dell'inventario provinciale e può differire dalla pagina.
+    gruppi = {(v['ambito'],v['partita']) for v in cat}
+    stati = {}
+    documentati = set()
+    for v in volture:
+        key = (v['ambito'],v['partita'])
+        require(key in gruppi and v['fonte'] and v['nota'] and v['esito'] and
+                re.fullmatch(r'\d{4}-\d{2}-\d{2}',v['consultato']) and
+                re.fullmatch(r'\d+(?: \d+)*',v['pagine']), 'Fonte incompleta '+str(key))
+        assente = v['tipo']=='Ricerca'
+        require(stati.setdefault(key,assente)==assente, 'Esiti incompatibili '+str(key))
+        if assente:
+            require(not (v['mappali'] or v['foglio'] or v['numero'] or v['data_nota'])
+                    and v['partita']==v['pagine'], 'Ricerca senza scheda '+str(key))
+            continue
+        require(v['tipo'] in ('Voltura','Impianto','Variazione','Revisione')
+                and v['foglio'].isdigit() and re.fullmatch(r'\d+(?: \d+)*',v['mappali']),
+                'Riga del registro da rivedere '+str(key))
+        for nm in v['mappali'].split():
+            documentati.add((*key,v['foglio'],nm,v['pagine']))
+    require(set(stati)==gruppi,'Documentare le ricerche delle partite')
+    confronto = []
+    riferimenti = []
+    usati = {v['codice'] for v in cat if v['codice']}
+    for v in riscontri:
+        b = v.pop('geom')
+        fg, nm, codice = v['foglio'], v['mappale'], v['codice']
+        prefisso = next(a['code'] for a in core['archive'] if a['name']==v['ambito'])
+        require(codice==prefisso+fg.zfill(4)+'00.'+nm and codice in mappali and
+                codice not in usati and v['nota'] and v['fonte'] and
+                (v['ambito'],v['partita'],fg,nm,v['pagine']) in documentati,
+                'Riscontro senza pagina o duplicato '+codice)
+        require(any(not z['codice'] and all(z[k]==v[k] for k in
+                    ('ambito','partita','mappale','foglio_2013','foglio_2021')) for z in cat),
+                'Manca la riga sospesa di inventario '+codice)
+        usati.add(codice)
+        confronto.append(v)
+        riferimenti.append(dict(type='Feature',properties=v,geometry=sh.geometry.mapping(polygon(b,codice))))
+    # Campagne di confronto, ricalcolate dopo ciascuna modifica delle aree.
+    # L'inclusione di un punto interno non attribuisce il nome al fondo.
+    zone = [(f['properties']['id'],sh.geometry.shape(f['geometry'])) for f in features]
+    vicinanze = []
+    for f in aree+riferimenti:
+        z = f['properties']
+        if not f['geometry'] or stati[z['ambito'],z['partita']]:
+            continue
+        fg = z.get('foglio',z['foglio_2013'])
+        if not any(t[:4]==(z['ambito'],z['partita'],fg,z['mappale']) for t in documentati):
+            continue
+        punto = sh.geometry.shape(f['geometry']).representative_point()
+        for ident, area in zone:
+            if area.covers(punto):
+                vicinanze.append(dict(id=ident,partita=z['partita'],codice=z['codice']))
+    edition = dict(vicinanze=vicinanze,volture=volture,riscontri=confronto,nomi=lex,chiavi=lookup,revisioni=changes,nuove=nuove,spoglio=spoglio,
                    ricostruzioni=prove,partite=cat,partitari=partitari,ricerche=indice)
     html = start+BEGIN+dump(edition)+END+end
     files = {'index.html':html.replace('\n','\r\n').encode('utf8'),
@@ -277,6 +333,8 @@ def generate(page, database=DATABASE):
                  ',\n'.join(map(dump,geo_prove))+'\n]}\n').encode('utf8'),
              'dati/partite.csv':csvdata(cat,list(cat[0])),
              'dati/partite.geojson':(dump(dict(type='FeatureCollection',features=aree))+'\n').encode('utf8'),
+             'dati/volture.csv':csvdata(volture,list(volture[0])),
+             'dati/riscontri_registro.geojson':(dump(dict(type='FeatureCollection',features=riferimenti))+'\n').encode('utf8'),
              'dati/partitari.csv':csvdata(partitari,list(partitari[0])),
              'dati/ricerche.csv':csvdata(ricerche,list(ricerche[0])),
              'dati/nomi.csv':csvdata(names, list(names[0])),

@@ -10,7 +10,9 @@ Seleziona un nome sulla carta o nell’elenco per consultare le fonti della sche
 
 [Apri i mappali delle sette partite](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partite) · [Piste per 102 nomi](dati/ricerche.csv) · [Partitari dei fabbricati](dati/partitari.csv) · [Fonti e limiti](fonti/PARTITE.md)
 
-L’inventario provinciale del 2013 fornisce 53 riferimenti a mappali. In turchese sono visibili i 41 che trovano riscontro negli elenchi successivi e nella base attuale. Le partite restano da consultare direttamente. I 102 nomi conservano gli indizi per proseguire la ricerca, compresi [33 rinvii all’indice notarile](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#repertori).
+L’inventario provinciale del 2013 fornisce 53 riferimenti a mappali. In turchese sono visibili i 41 che trovano riscontro negli elenchi successivi e nella base attuale. La lettura di **13 microfilm** ha permesso di confrontare altri **10 mappali**, indicati con un tratteggio viola. Due righe restano senza geometria. Le schede delle partite [760](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-760) e [1508](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-1508) di Lingueglietta e [344](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#partita-344) di Costarainera riportano dieci annotazioni di voltura. Sono disponibili le [letture e le ricerche senza esito](dati/volture.csv) e i [nuovi confronti](dati/riscontri_registro.geojson). I bordi sono quelli delle particelle attuali.
+
+Le schede conservano la distinzione tra un confronto geografico e un’identificazione documentata. I 102 nomi conservano gli indizi per proseguire la ricerca, compresi [33 rinvii all’indice notarile](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#repertori).
 
 ## Dai confini degli atti alle mappe catastali
 

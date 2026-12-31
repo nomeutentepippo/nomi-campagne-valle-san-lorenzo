@@ -4,11 +4,61 @@
 
 ## Che cosa è stato recuperato
 
-La Provincia indica **sette numeri di partita del Catasto Terreni** in un inventario del proprio patrimonio. L’Archivio di Stato di Imperia pubblica le segnature di **15 registri del Catasto Fabbricati** per le sette intestazioni della valle. Sono due serie indipendenti. Nessuna delle 102 ricerche è stata chiusa sulla sola base di questi indici. Mancano ancora le immagini delle singole partite e le relative volture.
+La Provincia indica **sette numeri di partita del Catasto Terreni** in un inventario del proprio patrimonio. L’Archivio di Stato di Imperia pubblica le segnature di **15 registri del Catasto Fabbricati** per le sette intestazioni della valle. Sono due serie indipendenti. Nessuna delle 102 ricerche è stata chiusa sulla sola base di questi indici. Per tre delle sette partite abbiamo recuperato le immagini del registro e letto i rimandi alle volture.
 
 Le 102 voci rimaste aperte comprendono 79 riferiti a Lingueglietta, 16 a Boscomare, 6 a Torre Paponi e uno a Civezza. Le 170 citazioni corrispondono a 154 sigle distinte di [Carte della Valle](https://nomeutentepippo.github.io/carte-della-valle/). Per ogni nome la tabella **ricerche** seleziona un documento da cui iniziare e indica cosa cercare. La data è quella della scheda e può differire dalla data dell’atto richiamato.
 
+## Lettura del Registro delle partite dei terreni
+
+[Annotazioni ed esiti in CSV](../dati/volture.csv) · [Dieci mappali di confronto in GeoJSON](../dati/riscontri_registro.geojson) · [Servizio dell’Agenzia delle Entrate](https://www.agenziaentrate.gov.it/portale/consultazione-registro-partite-catastali/consultazione-registro-partite-catastali)
+
+Il 31 dicembre 2026 la ricerca gratuita per numero presso l’ufficio di Imperia ha restituito le partite 760 e 1508 di Cipressa, sezione B, e la 344 di Costarainera. Seguendo i rinvii sono state consultate **13 scansioni**, comprese due letture di numero non confermate. La selezione comprende dieci annotazioni di voltura pertinenti, di cui sei verificate su partite distinte. Le schede riportano anche variazioni, revisioni e dati d’impianto. Le copie integrali delle domande di voltura, gli allegati e i rogiti sono documenti diversi e non sono compresi.
+
+| Territorio | Esito e riferimento per una nuova ricerca |
+| --- | --- |
+| Civezza | C755, senza sezione da scegliere. Per Ciassetti serve un numero di partita dei terreni. |
+| Cipressa | C718 A. Manca il numero. Per Piani Paorelli distinguere le due giurisdizioni di Cipressa e Costarainera. |
+| Lingueglietta | C718 B. Partite 760 e 1508. Per gli altri passaggi vedi le pagine della tabella seguente. |
+| Costarainera | D114. La 344 continua alle pp. 345 e 346. Nessun microfilm restituito per la 2354. |
+| Pietrabruna | G607 A. Manca il numero. |
+| Boscomare | G607 B. Manca il numero. L’estratto del catasto rustico del 1890 appartiene a un’altra serie. |
+| Torre Paponi | Nel menu di Pietrabruna figurano A e B. Verificare anzitutto Boscomare per il foglio B6 e l’intestazione storica per ogni bene. |
+| San Lorenzo al Mare | H957. Nessun microfilm restituito per 1818, 1781 e 1681. |
+
+Il modulo richiede il numero di partita e non consente di sfogliare i registri per territorio. Un esito negativo vale per il servizio online alla data della ricerca. Le voci senza numero non sono state considerate ricerche negative.
+
+### Lingueglietta, foglio IV
+
+| Data della registrazione | Nota | Pagine in ordine di passaggio | Mappali seguiti |
+| --- | ---: | --- | --- |
+| 31 marzo 1942 | 21 | Carico della 760 | 113, 179 m². Un’altra riga è barrata. |
+| 10 luglio 1942 | 38 | 1175 → 1503 | 144, 201, 259 tra i beni compresi nella successione del 1941 |
+| 10 luglio 1942 | 39 | 1503 → 760 | 144, 201, 259. Vendita del 12 gennaio 1942. |
+| 12 novembre 1942 | 53 | 472 → 1508 | 240 |
+| 12 novembre 1942 | 54 | 501 → 1508 | 166 |
+| 12 novembre 1942 | 55 | 133 → 1508 | 73 |
+| 12 novembre 1942 | 64 | 709 → 1508 | 266 e 150 |
+
+Il numero di provenienza della nota 38 si legge **1175**. Lo scarico rinvia alla 1503 per la parte residua e il carico ne dà il dettaglio. La prima lettura 1475 è scartata. Per la nota 21 la pagina letta come 876 riguarda il foglio I, mappale 203, e non conferma il passaggio. Per il 269 si legge una variazione nella stessa partita. Si evita di equiparare il precedente numero barrato al 73 della nota 55.
+
+### Costarainera, partita 344
+
+Le tre pagine formano una sequenza. Il trasporto dei saldi a p. 345 e poi a p. 346 non costituisce di per sé un passaggio di proprietà. La verifica del 1938, registrata nel 1939, modifica fra gli altri i mappali 329 e 331. Il registro distingue le variazioni di superficie dai numeri soppressi per unione alla strada.
+
+Gli scarichi comprendono una voltura del 1941 per il 290, una del 1961 per il 361 e la nota 203/69 registrata il 7 dicembre 1970. In quest’ultimo caso il foglio IV, mappale 560 di 43 m², viene ripartito in 560 e 575, rispettivamente di 24 e 19 m². Le registrazioni figurano alle pp. 345 e 346. Le due destinazioni della stessa nota si contano una volta sola.
+
+### Come leggere i contorni
+
+La carta distingue **41 contorni turchesi** concordi negli inventari e **10 contorni viola tratteggiati** scelti con il registro. Dei 51 riferimenti visibili, **41** hanno anche una lettura diretta del registro, di cui 31 turchesi e 10 viola. I 10 turchesi di San Lorenzo al Mare hanno solo riscontro d’inventario. I restanti due riferimenti, 769 e 770 della 2354, restano senza geometria. Il confronto usa la base attuale dell’Agenzia delle Entrate, CC BY 4.0, e lascia intatte le righe originarie del 2013.
+
+- A **Lingueglietta** per il 73 si mostra il riferimento IV/73 del 1942, 188 m², coerente con il valore 1,88 del 2013. Il III/73 di 132 m² del 2021 resta distinto.
+- A **Costarainera** il registro e il 2021 concordano sul foglio III per 257, 274, 329 e 331–335. Le pagine 344 e 345 permettono di superare l’ambiguità dei segni di ripetizione del 2013. Per il V/504 il carico d’impianto e il 2013 concordano, manca il riscontro del 2021.
+
+L’incrocio viene ricalcolato sulle aree dell’atlante usando un punto interno di ciascuna particella documentata. Il V/629 di Lingueglietta ricade nelle stime di [Costa](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#OI-C718B000500-078) e [Batterie](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#C718-028). I V/134 e V/504 di Costarainera ricadono in [Pian De Lugo](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/#D114-105). Questi accostamenti geometrici non sono attestazioni toponomastiche. I 102 nomi ancora aperti restano privi di un collegamento univoco a una partita.
+
 ## Terreni presenti negli inventari provinciali
+
+La tabella seguente conserva il conteggio dei soli inventari, prima del confronto con i microfilm.
 
 [Elenco del 2013](https://www.provincia.imperia.it/sites/default/files/allegati/allegato/Terreni_sett2013.pdf#page=2) · [2017](https://www.provincia.imperia.it/sites/default/files/allegati/allegato/RICOGNIZIONE_PATRIMONIO_TERRENI_31032017.pdf) · [2018](https://www.provincia.imperia.it/sites/default/files/allegati/allegato/RICOGNIZIONE-PATRIMONIO-TERRENI-300318.pdf) · [2021](https://www.provincia.imperia.it/sites/default/files/allegati/allegato/Tabella-terreni%20-01032021.pdf) · [Pagina della Provincia](https://www.provincia.imperia.it/beni-immobili-patrimonio/patrimonio-immobiliare)
 
@@ -27,8 +77,8 @@ Le 102 voci rimaste aperte comprendono 79 riferiti a Lingueglietta, 16 a Boscoma
 
 I bordi turchesi riprendono le geometrie della [base catastale attuale](https://www.agenziaentrate.gov.it/portale/cartografia-catastale-wfs), Agenzia delle Entrate, CC BY 4.0. Si è richiesto che territorio, foglio e numero ricorrano nelle quattro edizioni e nella base attuale. Le superfici e le colture possono essere cambiate. Il risultato è un confronto per identificativo, senza garanzia di continuità catastale.
 
-- **Lingueglietta**. Il 73 compare sotto il foglio 4 nel 2013 e sotto il 3 negli elenchi successivi. Non viene selezionato nessuno dei due.
-- **Costarainera**. Per 257, 274, 329 e 331–335 il foglio 1 del 2013 differisce dal 3 delle edizioni successive. Il 770 passa dal 5 al 4 negli elenchi. Il 504 e il 769 non trovano riscontro negli elenchi successivi. Occorre controllare le schede originarie prima di parlare di rettifica o di frazionamento.
+- **Lingueglietta**. Il 73 compare sotto il foglio 4 nel 2013 e sotto il 3 negli elenchi successivi. Il livello degli inventari lascia la riga sospesa. Il livello del registro mostra il riferimento storico al foglio 4.
+- **Costarainera**. Per 257, 274, 329 e 331–335 il foglio 1 del 2013 differisce dal 3 delle edizioni successive. Il 770 passa dal 5 al 4 negli elenchi. Il 504 e il 769 non trovano riscontro negli elenchi successivi. La partita 344 consente nove confronti, riportati nel livello separato. Per la 2354 non sono documentati né rettifica né frazionamento.
 - **San Lorenzo al Mare**. Le dieci righe del 2013 si ritrovano sotto lo stesso numero di foglio e mappale. Non si trasferisce la partita agli altri beni comparsi dopo il 2013.
 
 Le due partite di Lingueglietta hanno mappali che soddisfano anche la [prova stradale](CONFINI.md) per Caberta, Libago e Pian del Go. I numeri 113 e 269 del foglio 4 soddisfano pure il criterio dei due fronti usato per Seghizzi. La presenza dei beni nell’inventario provinciale **non** era un requisito dell’atto antico. Gli incroci servono a ispezionare i dati e non restringono da soli la ricerca.
