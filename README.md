@@ -72,6 +72,8 @@ Questa ricognizione è aperta a revisioni. I perimetri non hanno valore probator
 
 ## Fonti e crediti
 
+Il simbolo circolare *Il bacino* e la grafica *A2 Blu notte* seguono il San Lorenzo fino alla foce. Il disegno semplifica le quote e i corsi d’acqua. Dati di [Regione Liguria, livello 2542](https://srvcarto.regione.liguria.it/geoviewer2/pages/apps/geoportale/index.html?id=2542) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [Mapzen Terrain Tiles](https://www.mapzen.com/blog/terrain-tile-service/) e [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
 La carta usa dati di [Regione Liguria](https://dati.regione.liguria.it/it/dataset/ds-289), [ANNCSU](https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/Accedi-ai-servizi-di-dowload-massivo-in-Open-data/), [ISTAT](https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/) e [Agenzia delle Entrate, cartografia catastale WFS](https://www.agenziaentrate.gov.it/portale/cartografia-catastale-wfs) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Viabilità e corsi d’acqua © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Rilievo elaborato dai dati altimetrici [Mapzen Terrain Tiles](https://www.mapzen.com/blog/terrain-tile-service/). La licenza di [Leaflet](https://leafletjs.com/) è inclusa nella pagina.
 
 La pagina contiene la cartografia e i dati necessari alla consultazione. Puoi scaricare `index.html` e aprirlo nel browser anche senza rete. La vista Satellite e i collegamenti alle fonti richiedono Internet.
