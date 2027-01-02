@@ -34,12 +34,20 @@ const valore=()=>corrente()+($('cvF').checked?'':'.'+$('cvNumero').value.trim().
 const valido=()=>!!data.sheets[corrente()]&&($('cvF').checked||numeri.has(valore()));
 const descr=k=>lookupSheet(k).name+' · foglio '+fgn(k)+(k.includes('.')?' · mappale '+k.split('.')[1]:'');
 const titolo=()=>{testo('contribuisci',invito?'Inserisci nome':'Contribuisci');$('contribuisci').classList.toggle('attivo',!!invito)};
+function azzeraBusta(){
+ busta='';$('cvGit').removeAttribute('href');
+ const file=$('cvSalva');
+ if(file.hasAttribute('href'))URL.revokeObjectURL(file.href);
+ file.removeAttribute('href');file.removeAttribute('download');
+ $('cvTesto').value='';$('cvManuale').open=false;
+ testo('cvFirma','');testo('cvRiassunto','')
+}
 function azzeraFirma(){
  $('cvAutore').value='';$('cvAutore').removeAttribute('aria-invalid');testo('cvFirma','')
 }
 function fine(){
  azzeraFirma();
- invito='';scelta=false;aperto=false;busta='';$('cvLink').value='';$('cvRibbon').hidden=true;
+ invito='';scelta=false;aperto=false;azzeraBusta();$('cvLink').value='';$('cvRibbon').hidden=true;
  $('cvRiepilogo').hidden=true;$('cvDati').hidden=false;$('cvGit').removeAttribute('href');testo('cvRiassunto','');
  for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';
  $('cvFonte').selectedIndex=0;
@@ -143,8 +151,8 @@ $('cvRibbon').onclick=()=>{scelta=false;$('cvRibbon').hidden=true;avvia()};
 $('cvDalFoglio').onclick=()=>{relazione='foglio';avvia(sheet)};
 $('contribuisci').onclick=()=>avvia();
 map.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-proponi]');if(b)b.onclick=()=>{map.closePopup();avvia(b.dataset.proponi)}});
-$('cvModifica').onclick=()=>{$('cvRiepilogo').hidden=true;$('cvDati').hidden=false;messaggio('');dlg.scrollTop=0};
-$('cvNuova').onclick=()=>{busta='';$('cvGit').removeAttribute('href');testo('cvFirma','');testo('cvRiassunto','');for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';$('cvFonte').selectedIndex=0;$('cvModifica').click();aggiorna()};
+$('cvModifica').onclick=()=>{azzeraBusta();$('cvRiepilogo').hidden=true;$('cvDati').hidden=false;messaggio('');dlg.scrollTop=0};
+$('cvNuova').onclick=()=>{for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';$('cvFonte').selectedIndex=0;$('cvModifica').click();aggiorna()};
 $('cvAutore').oninput=()=>{$('cvAutore').removeAttribute('aria-invalid');messaggio('')};
 $('cvPrepara').onclick=async()=>{
  const autore=$('cvAutore').value.trim();
@@ -158,8 +166,12 @@ $('cvPrepara').onclick=async()=>{
  try{
   if(!await valida(invito,chiavi.INVITI))return messaggio('Invito scaduto. Chiedi un nuovo link.');
   const x={chiave:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),invito,autore,codice:valore(),nome:$('cvNome').value.trim(),variante:$('cvDial').value.trim(),fonte:$('cvFonte').value,nota:$('cvNota').value.trim()};
-  busta=await cifra(x,chiavi.BUSTE);
-  if(!invito)return;
+  const risultato=await cifra(x,chiavi.BUSTE);
+  if(!invito||x.invito!==invito)return;
+  azzeraBusta();busta=risultato;
+  $('cvTesto').value=busta;
+  $('cvSalva').download='proposta-valle-'+Date.now()+'.txt';
+  $('cvSalva').href=URL.createObjectURL(new Blob([busta+'\n'],{type:'text/plain;charset=utf-8'}));
   testo('cvFirma','Contributo di '+x.autore);
   testo('cvRiassunto',[descr(x.codice),x.nome,x.variante,x.fonte,x.nota].filter(Boolean).join(' · '));
   $('cvGit').href='https://github.com/nomeutentepippo/nomi-campagne-valle-san-lorenzo/issues/new?title=Proposta%20cifrata%20per%20l%27atlante&body='+encodeURIComponent(busta);
@@ -167,10 +179,11 @@ $('cvPrepara').onclick=async()=>{
  }catch{messaggio('Non posso cifrare la proposta. Usa la pagina HTTPS aggiornata. Nessun dato è stato inviato.')}
  finally{$('cvPrepara').disabled=false}
 };
-$('cvCopia').onclick=async()=>{try{await navigator.clipboard.writeText(busta);messaggio('Testo cifrato copiato.')}catch{messaggio('Copia non disponibile. Scarica il file cifrato.')}};
-$('cvSalva').onclick=()=>{
- const link=document.createElement('a');link.download='proposta-valle-'+Date.now()+'.txt';link.href=URL.createObjectURL(new Blob([busta+'\n'],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)
+$('cvCopia').onclick=async()=>{
+ try{await navigator.clipboard.writeText(busta);messaggio('Testo cifrato copiato.')}
+ catch{$('cvManuale').open=true;$('cvTesto').select();messaggio('Copia il testo selezionato e invialo al curatore.')}
 };
+$('cvTesto').onclick=()=>$('cvTesto').select();
 let salvato='';try{salvato=sessionStorage.getItem('invito-valle')||''}catch{}
 if(!location.hash.startsWith('#invito=')&&salvato)entra(salvato,false);
 return {avvia,punto,entra,attiva:()=>scelta}
