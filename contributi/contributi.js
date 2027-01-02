@@ -34,7 +34,11 @@ const valore=()=>corrente()+($('cvF').checked?'':'.'+$('cvNumero').value.trim().
 const valido=()=>!!data.sheets[corrente()]&&($('cvF').checked||numeri.has(valore()));
 const descr=k=>lookupSheet(k).name+' · foglio '+fgn(k)+(k.includes('.')?' · mappale '+k.split('.')[1]:'');
 const titolo=()=>{testo('contribuisci',invito?'Inserisci nome':'Contribuisci');$('contribuisci').classList.toggle('attivo',!!invito)};
+function azzeraFirma(){
+ $('cvAutore').value='';$('cvAutore').removeAttribute('aria-invalid');testo('cvFirma','')
+}
 function fine(){
+ azzeraFirma();
  invito='';scelta=false;aperto=false;busta='';$('cvLink').value='';$('cvRibbon').hidden=true;
  $('cvRiepilogo').hidden=true;$('cvDati').hidden=false;$('cvGit').removeAttribute('href');testo('cvRiassunto','');
  for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';
@@ -95,13 +99,17 @@ function avvia(id){
  }
  relazione='';
  $('cvEntrata').hidden=!!invito;$('cvScheda').hidden=!invito;
- if(invito)testo('cvValido','Invito valido fino al '+new Date(Number(invito.split('.')[1])*1000).toLocaleDateString('it-IT')+'. Le proposte saranno esaminate dal curatore.');
+ if(invito)testo('cvValido','Invito valido fino al '+new Date(Number(invito.split('.')[1])*1000).toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Rome'})+' (ora italiana). Le proposte saranno esaminate dal curatore.');
  aggiorna();if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 async function entra(t,esplicito){
  const token=t.split('#invito=').pop().trim();
  try{
   if(!await valida(token,chiavi.INVITI))throw Error();
+  if(invito&&invito!==token){
+   azzeraFirma();busta='';$('cvGit').removeAttribute('href');testo('cvRiassunto','');
+   $('cvNuova').click()
+  }
   invito=token;try{sessionStorage.setItem('invito-valle',invito)}catch{}
   $('cvLink').value='';titolo();
   if(esplicito)avvia();else if(dlg.open)avvia();
@@ -136,16 +144,23 @@ $('cvDalFoglio').onclick=()=>{relazione='foglio';avvia(sheet)};
 $('contribuisci').onclick=()=>avvia();
 map.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-proponi]');if(b)b.onclick=()=>{map.closePopup();avvia(b.dataset.proponi)}});
 $('cvModifica').onclick=()=>{$('cvRiepilogo').hidden=true;$('cvDati').hidden=false;messaggio('');dlg.scrollTop=0};
-$('cvNuova').onclick=()=>{for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';$('cvFonte').selectedIndex=0;$('cvModifica').click();aggiorna()};
+$('cvNuova').onclick=()=>{busta='';$('cvGit').removeAttribute('href');testo('cvFirma','');testo('cvRiassunto','');for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';$('cvFonte').selectedIndex=0;$('cvModifica').click();aggiorna()};
+$('cvAutore').oninput=()=>{$('cvAutore').removeAttribute('aria-invalid');messaggio('')};
 $('cvPrepara').onclick=async()=>{
+ const autore=$('cvAutore').value.trim();
+ if(!/[\p{L}\p{N}]/u.test(autore)||autore.length>80||/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(autore)){
+  $('cvAutore').setAttribute('aria-invalid','true');$('cvAutore').focus();
+  return messaggio('Indica il tuo nome o uno pseudonimo per firmare il contributo.')
+ }
  if(!valido())return messaggio('Manca il riferimento. Verifica foglio e mappale.');
  if(!$('cvNome').value.trim()){$('cvNome').focus();return messaggio('Scrivi il nome della campagna.')}
  $('cvPrepara').disabled=true;
  try{
   if(!await valida(invito,chiavi.INVITI))return messaggio('Invito scaduto. Chiedi un nuovo link.');
-  const x={chiave:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),invito,codice:valore(),nome:$('cvNome').value.trim(),variante:$('cvDial').value.trim(),fonte:$('cvFonte').value,nota:$('cvNota').value.trim()};
+  const x={chiave:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),invito,autore,codice:valore(),nome:$('cvNome').value.trim(),variante:$('cvDial').value.trim(),fonte:$('cvFonte').value,nota:$('cvNota').value.trim()};
   busta=await cifra(x,chiavi.BUSTE);
   if(!invito)return;
+  testo('cvFirma','Contributo di '+x.autore);
   testo('cvRiassunto',[descr(x.codice),x.nome,x.variante,x.fonte,x.nota].filter(Boolean).join(' · '));
   $('cvGit').href='https://github.com/nomeutentepippo/nomi-campagne-valle-san-lorenzo/issues/new?title=Proposta%20cifrata%20per%20l%27atlante&body='+encodeURIComponent(busta);
   $('cvDati').hidden=true;$('cvRiepilogo').hidden=false;messaggio('');dlg.scrollTop=0

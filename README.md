@@ -16,7 +16,7 @@ I servizi esterni ricevono le richieste per la zona visualizzata solo quando sce
 
 ## Proponi un nome
 
-Chi riceve un invito può usare la [sezione dei contributi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/contributi/) per indicare un mappale o un foglio e proporre un nome, anche in dialetto. La proposta è cifrata nel browser. Su GitHub restano visibili il profilo di chi apre l’issue, la data e il testo cifrato. È anche possibile consegnare privatamente il file cifrato. Solo il curatore decide cosa pubblicare.
+Chi riceve un invito può usare la [sezione dei contributi](https://nomeutentepippo.github.io/nomi-campagne-valle-san-lorenzo/contributi/) per indicare un mappale o un foglio e proporre un nome, anche in dialetto. Il modulo chiede a ciascuno di firmare con il nome o uno pseudonimo. La proposta, firma compresa, è cifrata nel browser e il curatore può cercarla per autore nel quaderno privato. Su GitHub restano visibili il profilo di chi apre l’issue, la data e il testo cifrato. È anche possibile consegnare privatamente il file cifrato. Solo il curatore decide cosa pubblicare.
 
 [Istruzioni per gli invitati e il curatore](contributi/README.md) · [Quaderno riservato](https://contributi-valle-san-lorenzo.leonardo-7645.chatgpt.site)
 

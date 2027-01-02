@@ -9,7 +9,7 @@
 <noscript>Per inserire un contributo devi attivare JavaScript.</noscript>
 <script>
 const frame=document.getElementById('atlante');
-frame.src='../'+(location.hash.startsWith('#invito=')?location.hash:'#contribuisci');
+frame.src='../?modulo=firma1'+(location.hash.startsWith('#invito=')?location.hash:'#contribuisci');
 addEventListener('message',e=>{
  if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data==='valle-fine')history.replaceState(null,'',location.pathname)
 });
