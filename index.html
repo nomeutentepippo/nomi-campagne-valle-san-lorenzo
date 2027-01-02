@@ -770,7 +770,7 @@ dialog{background:var(--paper);color:var(--ink);width:min(670px,94vw);max-height
 #contributo small{font-weight:400;font-size:14px;letter-spacing:normal;text-transform:none}
 #contributo :is(input:not([type=radio]),select,textarea){display:block;font:inherit;width:100%;min-width:0;border:1px solid #9fa998;background:#fffef9;color:#203d30;border-radius:5px;padding:9px}
 #contributo fieldset{margin:14px 0 0;border:0;padding:0;gap:14px}#cvTipo label{margin:0;font-weight:400}#cvTipo input{accent-color:#17533e}
-#contributo #cvSalva{text-decoration:none}#contributo button,.cvBtn,#contributo #cvSalva,#contributo a.cvMain{background:#edf1e9;border:1px solid #b0bfaa;color:#174e3c;border-radius:6px;padding:8px 11px;font-size:15px;line-height:1.35;cursor:pointer;text-decoration:none}
+#contributo button,.cvBtn,#contributo a.cvMain{background:#edf1e9;border:1px solid #b0bfaa;color:#174e3c;border-radius:6px;padding:8px 11px;font-size:15px;line-height:1.35;cursor:pointer;text-decoration:none}
 #contributo #chiudiCv{font-size:23px;padding:2px 11px}
 #contributo a.cvMain,#contributo .cvMain,.cvBtn{display:inline-block;background:#17513f;color:white;font-weight:650;border-color:#164836;margin:10px 0 4px;padding:11px 14px}
 #contributo button:hover,.cvBtn:hover,#contributo a.cvMain:hover{background:#284e3d;color:#fff}
@@ -786,8 +786,22 @@ dialog{background:var(--paper);color:var(--ink);width:min(670px,94vw);max-height
 #contribuisci{background:#ecd392;color:#183c30;border-color:#ecd392;font-weight:650;margin-left:auto}
 #contribuisci:hover{background:#fae3aa}header #qgis{margin-left:0}
 #contribuisci.attivo{background:white;color:#184434}
-#cvRibbon{position:absolute;left:12px;bottom:88px;z-index:560;background:#174d3c;color:white;border:2px solid white;padding:10px 13px;border-radius:6px;max-width:65%;font-size:14px}
-@media(max-width:620px){header{flex-wrap:wrap;gap:4px;padding:5px 8px}header h1{font-size:16px}header>div:first-of-type{flex:1 0 100%}#contribuisci{margin-left:0}header #info{margin-left:auto}#contributo{padding:12px 15px 20px}#contributo :is(input,textarea,select){font-size:16px}#cvRibbon{bottom:90px;padding:6px;font-size:13px}}
+#cvBar:not([hidden]){position:absolute;bottom:54px;left:12px;z-index:560;background:#fffdf6;color:#102f47;border:1px solid #aac3ce;box-shadow:0 3px 20px #061e3a32;padding:12px 14px;border-radius:10px;width:min(410px,calc(100% - 24px));font-size:14px;line-height:1.35}
+#cvBar #cvElenco{margin:4px 0 8px;max-height:3em;overflow:auto;overflow-wrap:anywhere}
+#cvBar .cvScelte{display:flex;gap:6px;flex-wrap:wrap}
+#cvBar button{background:#edf5fb;color:#113c62;padding:8px 10px;border-radius:6px;border:1px solid #afc7d7;cursor:pointer}
+#cvBar #cvRibbon,#contributo #cvMappa,#contributo #cvInvia,#contributo #cvNuova{background:#0b4d7b;color:white;border-color:#0b4d7b}
+#cvBar button:disabled,#contributo button:disabled{opacity:.52;cursor:default}
+#view:has(#cvBar:not([hidden])) :is(#hint,#sheetbar){display:none}
+@media(max-width:740px){
+ main:has(#cvBar:not([hidden])){grid-template-columns:1fr;grid-template-rows:100%}
+ main:has(#cvBar:not([hidden]))>aside{display:none}
+ #view:has(#cvBar:not([hidden])) #layers{max-height:calc(100% - 194px)}
+}
+#view:has(#cvBar:not([hidden])) .leaflet-marker-pane{pointer-events:none}
+#view:has(#cvBar:not([hidden])) .leaflet-marker-pane *{pointer-events:none!important}
+#cvInfo.ricevuta{background:#e1f3eb;border-left:3px solid #1e795b;padding:12px}
+@media(max-width:620px){header{flex-wrap:wrap;gap:4px;padding:5px 8px}header h1{font-size:16px}header>div:first-of-type{flex:1 0 100%}#contribuisci{margin-left:0}header #info{margin-left:auto}#contributo{padding:12px 15px 20px}#contributo :is(input,textarea,select){font-size:16px}#cvBar:not([hidden]){bottom:59px;font-size:13px;left:6px;width:calc(100% - 12px);padding:8px}#cvBar button{padding:9px 7px;font-size:13px}}
 #layers{z-index:570}
 #baseCarta{margin:0 12px;padding:8px 0 9px;border:0;border-bottom:1px solid var(--line);min-width:0}
 #baseCarta legend{float:left;font-size:12px;margin:0 0 5px;padding:0;color:#455e50;font-weight:600}
@@ -884,7 +898,10 @@ header button:focus-visible{outline:2px solid #e2fbff;outline-offset:3px}
 <div id="result" aria-live="polite"></div></div><div id="list"></div></section>
 <section id="detail" hidden><button id="back">‹ &nbsp; Torna all’elenco</button><div id="card"></div></section></aside>
 <div id="view"><div id="map" aria-label="Carta interattiva della valle"></div>
-<button id="cvRibbon" hidden>Riprendi la proposta</button><button id="home" title="Ritorna al territorio selezionato" aria-label="Inquadra il territorio selezionato">⌖</button>
+<div id="cvBar" hidden role="group" aria-label="Scelta dei terreni">
+<strong id="cvContatore" role="status"></strong>
+<div id="cvElenco"></div>
+<div class="cvScelte"><button id="cvRibbon">Conferma mappali</button><button id="cvSolo">Solo foglio</button><button id="cvAnnulla">Annulla</button></div></div><button id="home" title="Ritorna al territorio selezionato" aria-label="Inquadra il territorio selezionato">⌖</button>
 <div id="north">N<svg viewBox="0 0 24 34" fill="currentColor"><path d="M12 1L1 32L12 24L23 32Z"/><path fill="#fffdf3" d="M12 6V22L20 28Z"/></svg></div>
 <details id="layers" open><summary>Livelli e legenda</summary><fieldset id="baseCarta"><legend>Sfondo</legend>
 <div><label><input id="baseRilievo" type="radio" name="base" value="rilievo" checked autocomplete="off"><span>Rilievo</span></label>
@@ -907,9 +924,11 @@ header button:focus-visible{outline:2px solid #e2fbff;outline-offset:3px}
 <small id="cvPrivacy">Il curatore userà questa firma per attribuirti il contributo. Scegli la stessa firma per tutte le tue proposte. Resterà nel quaderno privato.</small>
 <div class="cvDue"><div><label for="cvComune">Comune o sezione</label><select id="cvComune"></select></div>
 <div><label for="cvFoglio">Foglio</label><select id="cvFoglio"></select></div></div>
-<fieldset id="cvTipo"><legend>Quanto è precisa la posizione?</legend><label><input type="radio" name="rifCv" value="m" id="cvM" checked> Singolo mappale</label><label><input type="radio" name="rifCv" value="f" id="cvF"> Solo foglio</label></fieldset>
-<div id="cvN"><label for="cvNumero">Numero del mappale</label><input type="text" inputmode="numeric" id="cvNumero" placeholder="Numero sulla carta" autocomplete="off" maxlength="7" list="cvNumeri"><datalist id="cvNumeri"></datalist></div>
-<div class="cvAz"><button id="cvMappa">Scegli sulla mappa</button><button id="cvVedi">Vedi il riferimento</button></div>
+<button id="cvMappa" class="cvMain">Scegli sulla mappa</button> <button id="cvCerca">Non so il foglio</button>
+<small style="display:block">Tocca i terreni del foglio scelto o usa «Non so il foglio» per trovarlo dal primo tocco.</small>
+<fieldset id="cvTipo"><legend>Quanto è precisa la posizione?</legend><label><input type="radio" name="rifCv" value="m" id="cvM" checked> Uno o più mappali</label><label><input type="radio" name="rifCv" value="f" id="cvF"> Solo foglio</label></fieldset>
+<div id="cvN"><label for="cvNumero">Numeri dei mappali <small>separati da virgole</small></label><input type="text" id="cvNumero" placeholder="Es. 25, 26, 30" autocomplete="off" maxlength="899" list="cvNumeri"><datalist id="cvNumeri"></datalist></div>
+
 <div id="cvRif"></div>
 <label for="cvNome">Nome della campagna</label><input id="cvNome" maxlength="90" autocomplete="off" placeholder="Scrivi un nome noto o nuovo">
 <div id="cvNomi"></div>
@@ -918,18 +937,11 @@ header button:focus-visible{outline:2px solid #e2fbff;outline-offset:3px}
 <label for="cvNota">Confini, vicini o fonte <small>facoltativi</small></label>
 <textarea id="cvNota" rows="3" maxlength="400" placeholder="Per esempio, tra il rio e la vecchia mulattiera"></textarea>
 <p>Nelle note evita nomi di altre persone, contatti e dati dei proprietari. Solo il curatore decide se pubblicare il toponimo.</p>
-<button id="cvPrepara" class="cvMain">Controlla e prepara l’invio</button></div>
+<button id="cvPrepara" class="cvMain">Controlla la proposta</button></div>
 <div id="cvRiepilogo" hidden>
-<h3>Proposta pronta</h3><p id="cvFirma"></p><div id="cvRiassunto"></div>
-<p><strong>Non hai ancora inviato la proposta.</strong> Su GitHub compariranno il tuo profilo, la data e un testo cifrato. La tua firma, il toponimo e le note sono cifrati per il curatore. Non scrivere altri dati nell’issue pubblica.</p>
-<p>Apri GitHub, accedi e conferma con <strong>Create</strong>. Lascia invariati titolo e testo. Se il testo manca, usa «Copia testo cifrato» e incollalo nel campo della descrizione.</p>
-<a id="cvGit" class="cvMain" target="_blank" rel="noreferrer">Apri la segnalazione su GitHub</a>
-<div class="cvAz"><button id="cvCopia">Copia testo cifrato</button><a id="cvSalva">Scarica file .txt</a></div>
-<p>Se non usi GitHub, invia il file o il testo cifrato al curatore tramite il canale da cui hai ricevuto l’invito.</p>
-<details id="cvManuale"><summary>Mostra il testo cifrato per copiarlo a mano</summary>
-<label for="cvTesto">Copia il testo completo, da VALLE1. fino alla fine</label>
-<textarea id="cvTesto" rows="4" readonly spellcheck="false"></textarea></details>
-<div class="cvAz"><button id="cvModifica">Correggi</button><button id="cvNuova">Nuova proposta</button></div>
+<h3 id="cvStato">Controlla la proposta</h3><p id="cvFirma"></p><div id="cvRiassunto"></div>
+<p id="cvInfo">Con «Invia al curatore» consegni la proposta cifrata al quaderno privato tramite Cloudflare. Solo il curatore decide se pubblicare il nome sulla mappa.</p>
+<div class="cvAz"><button id="cvInvia" class="cvMain">Invia al curatore</button><button id="cvModifica">Correggi</button><button id="cvNuova" class="cvMain" hidden>Nuova proposta</button></div>
 </div>
 <button id="cvEsci">Termina la sessione di inserimento</button></section>
 <p id="cvMsg" role="status" aria-live="polite"></p>
@@ -1690,7 +1702,7 @@ function small(){return window.innerWidth<=740}
 function fits(b,z=17){
  const gap=small()?16:30;
  let side=$('layers').open&&!small()&&map.getSize().x>630?195:0;
- map.fitBounds(b,{paddingTopLeft:[gap+12,gap],paddingBottomRight:[gap+side,gap+17],maxZoom:z,animate:false});
+ map.fitBounds(b,{paddingTopLeft:[gap+12,gap],paddingBottomRight:[gap+side,contribuzione.attiva()?Math.min(map.getSize().y*.38,190):gap+17],maxZoom:z,animate:false});
 }
 function extent(){
  if(sheet){fits(bound(data.sheets[sheet]),17.5);return}
@@ -1778,14 +1790,14 @@ function pick(v){
 const offriNome=k=>'<br><button class="cvBtn" data-proponi="'+esc(k)+'">Proponi un nome</button>';
 function detailsMap(){
  grid.clearLayers();
- const active=on('par'),ricercaCv=!!sheet&&contribuzione.attiva(),close=zoomed()||ricercaCv;
+ const ricercaCv=contribuzione.attiva(),active=on('par')||ricercaCv,close=zoomed()||(ricercaCv&&!contribuzione.daIngrandire())||contribuzione.inVista();
  const hint=partitaAttiva?partitaAttiva.size+(partitaAttiva.size===1?' mappale di confronto · contorno attuale':' mappali di confronto · contorni attuali'):particelleTest?'Arancio · '+particelleTest.size+' mappali compatibili con il test, senza attribuzione':sel?.confronto&&sel.g?(on(type(sel))?sel.status+' · limiti da verificare':'Confronto nascosto nella legenda'):river&&on('water')?river+' · Regione Liguria, reticolo 1:10.000':sel?.clue?(on('clue')?'Indizio di confronto · luogo da localizzare':'Indizio nascosto nella legenda'):sel&&!sel.pos?sel.historic?'Sviluppo separato · vista del foglio':'Nome da localizzare · vista del territorio':active&&!close?'Ingrandisci per leggere le singole particelle':active&&!sheet?'Seleziona un terreno per il numero di mappale':'';
  $('hint').hidden=!hint;$('hint').textContent=hint;
  if(!partitaAttiva&&!particelleTest&&(!active||!close))return;
  const b=map.getBounds().pad(.1),bottom=(b.getSouth()-43.8)*1e6,top=(b.getNorth()-43.8)*1e6,left=(b.getWest()-7.8)*1e6,right=(b.getEast()-7.8)*1e6;
  for(const [k,s,w,n,e,rings] of parcels){
-  if(ricercaCv&&!k.startsWith(sheet+'.'))continue;
   if(s>top||w>right||n<bottom||e<left||(partitaAttiva&&!partitaAttiva.has(k))||(particelleTest&&!particelleTest.has(k)))continue;
+  if(ricercaCv&&!contribuzione.nelFoglio(k))continue;
   let points=rings.map(r=>{let ll=[];for(let i=0;i<r.length;i+=2)ll.push([43.8+r[i]/1e6,7.8+r[i+1]/1e6]);return ll});
   const record=partitaAttiva?.get(k);
   if(record?.pb){poligonoPB(points,record.pb);continue}
@@ -1802,6 +1814,11 @@ function detailsMap(){
   const selected=sel&&(sel.ricostruiti?.includes(k)||sel.used.includes(k)||sel.historic?.sheet===k.split('.')[0]&&sel.historic.plots.includes(k.split('.')[1]));
   let p=sfondi.particella(points,{codiceCv:k,weight:particelleTest?1:selected?1.7:.68,fill:true,fillOpacity:particelleTest?.28:.015,opacity:.8,color:particelleTest?'#b4500b':selected?sel.historic?'#762806':'#005673':'#565143',smoothFactor:.3,bubblingMouseEvents:false});
   const title=(particelleTest?'Solo compatibilità · ':'')+mun[k.slice(0,4)]+' · foglio '+fgn(k)+' · mappale '+k.split('.')[1];
+  if(ricercaCv){
+   p.bindTooltip(esc(title),{sticky:true,direction:'top'}).on('click',()=>contribuzione.tocca(k));
+   contribuzione.evidenzia(p,k);continue
+  }
+  if(contribuzione.inVista())contribuzione.evidenzia(p,k);
   p.bindTooltip(esc(title),{sticky:true,direction:'top'}).bindPopup('<b>'+esc(title)+'</b><br>'+esc(k)+'<br>'+cite('age','Cartografia catastale')+' · CC BY 4.0'+offriNome(k));
  }
 }
@@ -1880,6 +1897,7 @@ function startAt(){
  if($('archive').open)$('archive').close();
  if(key.startsWith('invito=')){go(cv);contribuzione.entra('#'+key,true);return}
  if(key==='contribuisci'){go(cv);contribuzione.avvia();return}
+ if(key.startsWith('mappali-')){go(cv);contribuzione.gruppo(key.slice(8));return}
  if(key.startsWith('mappale-')){go(cv);contribuzione.punto(key.slice(8));return}
  if(key==='archivio'){go(cv);openArchive();return}
  if(key==='partite-boscomare'||key==='partite-torre-paponi'){apriPart('boscomare');return}
@@ -1920,7 +1938,7 @@ async function cifra(x,pub){
  const body=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(JSON.stringify(x)));
  return ['VALLE1',encode64(wrapped),encode64(iv),encode64(body)].join('.')
 }
-// I dati rimangono nel browser finché il contributore non sceglie un canale.
+// I dati rimangono nel browser finché il contributore non conferma l’invio.
 const chiavi={"BUSTE":{"kty":"RSA","n":"vJG3iNMQMuX7hSqJKbX4lO8YPIsvZqSnsAxwZrsfETzR8CpHIid6nb2O-BKM_sThzJR2rGBli-L5YWO1P-mkUgxfORRqLnsvNoYHqqBOaZBYtX_H6OF1KtCEheNk-Yu6N6L2PiLbuU336d4nTeZF5KMvf1LkqWRdjfahONNTxYjbqqy7l7cQ3gKxoiW-4eazT3V2BlGO7d37wJ8dMmiHhhMtuCCs0CzbCd1G6As4W7fTG007O6mKOjR_HrTjRNi7cJ-yMj78ZLtQB2iWEoclnS8cYO2O922-Pd_z7LS0dTTwwFr3S7kl7k1Jnwb1ofWlmEAQwXwJ0KgLjqlbIkLmqrEjqfzyJg4ZLDBPSshzLdE8khRMhs45ds2n6U9WVJLEV-WEnCDoT7Q5IGXAlpiUXeH8TsjeC5G-Erg9Pb1cQwPRfWE_NVHj7WTujMT52c-P9igjIxVptm-OIazHk8BLCLd9qExtQdlFtiEGj58pa5Yb4DiKAilfqqJnFoBbUN-d","e":"AQAB"},"INVITI":{"kty":"EC","x":"9Dc8F_qfhSvIWgOmCarxIWt1R9rffb0ShHk85UtwrG8","y":"whs90CX6dScF7GcaTf9p8dMNgIXIqjlDqxCaYqpFdUM","crv":"P-256"}};
 const dlg=$('contributo'), numeri=new Set(parcels.map(row=>row[0]));
 const fogli=Object.keys(data.sheets).sort((a,b)=>lookupSheet(a).name.localeCompare(lookupSheet(b).name,'it')||a.localeCompare(b));
@@ -1928,34 +1946,39 @@ const sezioni=[...new Set(fogli.map(k=>k.slice(0,5)))];
 const testo=(id,t)=>$(id).textContent=t;
 const messaggio=t=>testo('cvMsg',t);
 const indice=Object.values(edizioneGis.nomi);
-let invito='',scelta=false,aperto=false,busta='',proposte=[],relazione='';
+let inCorso=false,invito='',scelta=false,aperto=false,busta='',proposte=[],relazione='';
 for(const k of sezioni)$('cvComune').add(new Option(lookupSheet(k).name+(k==='G607B'?' / Torre Paponi':''),k));
 const corrente=()=>$('cvFoglio').value;
-const valore=()=>corrente()+($('cvF').checked?'':'.'+$('cvNumero').value.trim().replace(/^0+(?=\d)/,''));
-const valido=()=>!!data.sheets[corrente()]&&($('cvF').checked||numeri.has(valore()));
+const numeriScelti=()=>[...new Set($('cvNumero').value.trim().split(/[,;\s]+/).filter(Boolean).map(n=>n.replace(/^0+(?=\d)/,'')))];
+const valore=()=>corrente()+($('cvF').checked?'':'.'+numeriScelti()[0]);
+const valido=()=>{
+ const nn=numeriScelti();
+ return !!data.sheets[corrente()]&&($('cvF').checked||(nn.length>0&&nn.length<=100&&nn.every(n=>/^[1-9]\d{0,6}$/.test(n)&&numeri.has(corrente()+'.'+n))))
+};
+const riferimento=()=>!$('cvF').checked&&numeriScelti().length>1?descr(corrente())+' · mappali '+numeriScelti().join(', '):descr(valore());
 const descr=k=>lookupSheet(k).name+' · foglio '+fgn(k)+(k.includes('.')?' · mappale '+k.split('.')[1]:'');
 const titolo=()=>{testo('contribuisci',invito?'Inserisci nome':'Contribuisci');$('contribuisci').classList.toggle('attivo',!!invito)};
+const infoInvio=$('cvInfo').textContent;
 function azzeraBusta(){
- busta='';$('cvGit').removeAttribute('href');
- const file=$('cvSalva');
- if(file.hasAttribute('href'))URL.revokeObjectURL(file.href);
- file.removeAttribute('href');file.removeAttribute('download');
- $('cvTesto').value='';$('cvManuale').open=false;
+ busta='';testo('cvStato','Controlla la proposta');testo('cvInfo',infoInvio);$('cvInfo').classList.remove('ricevuta');
+ $('cvInvia').hidden=$('cvModifica').hidden=false;$('cvNuova').hidden=true;
  testo('cvFirma','');testo('cvRiassunto','')
 }
 function azzeraFirma(){
  $('cvAutore').value='';$('cvAutore').removeAttribute('aria-invalid');testo('cvFirma','')
 }
 function fine(){
+ if(inCorso)return;
+ selezione.clear();vista.clear();libera=false;
  azzeraFirma();
- invito='';scelta=false;aperto=false;azzeraBusta();$('cvLink').value='';$('cvRibbon').hidden=true;
- $('cvRiepilogo').hidden=true;$('cvDati').hidden=false;$('cvGit').removeAttribute('href');testo('cvRiassunto','');
+ invito='';scelta=false;aperto=false;azzeraBusta();$('cvLink').value='';barra(false);
+ $('cvRiepilogo').hidden=true;$('cvDati').hidden=false;testo('cvRiassunto','');
  for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';
  $('cvFonte').selectedIndex=0;
  try{sessionStorage.removeItem('invito-valle')}catch{}
  if(location.hash.startsWith('#invito='))history.replaceState(null,'',location.pathname+location.search);
  if(parent!==window)parent.postMessage('valle-fine',location.origin);
- titolo();dlg.close()
+ titolo();dlg.close();detailsMap()
 }
 function candidati(){
  const box=$('cvNomi');box.replaceChildren();
@@ -1974,7 +1997,7 @@ function candidati(){
 function aggiorna(){
  $('cvN').hidden=$('cvF').checked;
  const k=corrente();
- testo('cvRif',!valido()?($('cvNumero').value?'Mappale assente nel foglio scelto. Correggi il numero oppure indica solo il foglio.':'Scegli un terreno sulla carta o scrivi il numero.'):descr(valore())+($('cvF').checked?' · posizione da precisare':'')+(k==='G607B000600'?' · zona di Torre Paponi':''));
+ testo('cvRif',!valido()?($('cvNumero').value?'Controlla che tutti i numeri siano sul foglio scelto. Puoi indicare fino a 100 mappali.':'Scegli un terreno sulla carta o scrivi il numero.'):riferimento()+($('cvF').checked?' · posizione da precisare':'')+(k==='G607B000600'?' · zona di Torre Paponi':''));
  messaggio('');candidati()
 }
 function listaNumeri(){
@@ -1996,14 +2019,17 @@ function origine(){
  const zona=String(focus).replace(/^@/,'');
  return fogli.find(k=>lookupSheet(k).name===zona)||'C755_000100'
 }
-function avvia(id){
- if(!id&&(!aperto||(!$('cvNome').value&&!$('cvNota').value&&!$('cvNumero').value)))id=origine();
+function avvia(id,riprendi=false){
+ if(inCorso)return;
+ if(scelta){scelta=false;libera=false;barra(false);selezione.clear();detailsMap()}
+ if(!riprendi&&!id&&!aperto)id=origine();
  if(id){
   const k=id.split('.')[0];
   if(!fogli.includes(k))return;
-  setFoglio(k);$('cvNumero').value=id.split('.')[1]||'';
+  if(!$('cvNuova').hidden)for(const campo of ['cvNome','cvDial','cvNota'])$(campo).value='';
+  azzeraBusta();setFoglio(k);$('cvNumero').value=id.split('.')[1]||'';
   $('cvF').checked=!id.includes('.')&&(scelta||sheet===k||relazione==='foglio');
-  $('cvM').checked=!$('cvF').checked;aperto=true;scelta=false;$('cvRibbon').hidden=true;
+  $('cvM').checked=!$('cvF').checked;aperto=true;scelta=false;barra(false);
   $('cvRiepilogo').hidden=true;$('cvDati').hidden=false
  }
  relazione='';
@@ -2016,7 +2042,7 @@ async function entra(t,esplicito){
  try{
   if(!await valida(token,chiavi.INVITI))throw Error();
   if(invito&&invito!==token){
-   azzeraFirma();busta='';$('cvGit').removeAttribute('href');testo('cvRiassunto','');
+   azzeraFirma();azzeraBusta();
    $('cvNuova').click()
   }
   invito=token;try{sessionStorage.setItem('invito-valle',invito)}catch{}
@@ -2031,26 +2057,105 @@ async function entra(t,esplicito){
  }
 }
 function punto(k){
+ vista.clear();
  if(!numeri.has(k))return;
  const f=k.split('.')[0];sheetView(f);enable('par');centraPart(new Set([k]));
  grid.eachLayer(l=>{if(l.options.codiceCv===k)l.openPopup()})
 }
-function vaiCarta(vedi){
- if(vedi&&!valido()){messaggio('Indica un mappale valido o scegli Solo foglio.');return}
- const k=corrente();dlg.close();scelta=true;sheetView(k);enable('par');$('layers').open=false;
- $('cvRibbon').hidden=false;testo('cvRibbon','Riprendi la proposta · '+fgn(k));
- if(vedi&&$('cvM').checked)punto(valore());else detailsMap()
+let selezione=new Set(),vista=new Set(),libera=false;
+const primoFoglio=()=>selezione.size?[...selezione][0].split('.')[0]:null;
+const daIngrandire=()=>libera&&!selezione.size;
+const nelFoglio=k=>libera?(zoomed()?!!data.sheets[k.split('.')[0]]:k.startsWith(primoFoglio()+'.')):k.startsWith(corrente()+'.');
+function barra(visibile){
+ $('cvBar').hidden=!visibile;
+ map.invalidateSize({animate:false,pan:false})
 }
+const inVista=()=>!!sheet&&vista.size>0&&vista.values().next().value.startsWith(sheet+'.');
+function evidenzia(p,k){
+ const scelto=(scelta?selezione:vista).has(k);
+ if(scelto)p.setStyle({color:'#032f61',fillColor:'#00dfff',fillOpacity:.63,weight:2.5,opacity:1});
+ else if(scelta)p.setStyle({color:sfondi.foto()?'#fff':'#453f32',fillColor:'#ffffff',fillOpacity:.03,weight:.9,opacity:.85})
+}
+function colora(){
+ grid.eachLayer(p=>{if(p.options.codiceCv)evidenzia(p,p.options.codiceCv)})
+}
+function pannello(avviso=''){
+ const ids=[...selezione].map(k=>k.split('.')[1]);
+ $('cvSolo').hidden=libera;
+ if(libera&&!ids.length){
+  testo('cvContatore','Trova il foglio sulla mappa');
+  testo('cvElenco',zoomed()?'Tocca il primo terreno. Il foglio verrà riconosciuto automaticamente.':'Avvicinati con lo zoom finché vedi i confini dei mappali.');
+  $('cvRibbon').disabled=true;testo('cvRibbon','Usa mappali');return
+ }
+ testo('cvContatore',descr(primoFoglio()||corrente())+' · '+(ids.length===1?'1 selezionato':ids.length+' selezionati'));
+ testo('cvElenco',avviso||(ids.length?'Mappali '+ids.join(', ')+'. Tocca di nuovo per togliere.':'Ingrandisci e tocca i terreni. Tocca di nuovo per togliere.'));
+ $('cvRibbon').disabled=!ids.length;
+ testo('cvRibbon',ids.length===1?'Usa il mappale':ids.length?'Usa '+ids.length+' mappali':'Usa mappali')
+}
+function tocca(k){
+ if(!scelta||!nelFoglio(k))return;
+ if(libera&&selezione.size&&!k.startsWith(primoFoglio()+'.'))return pannello('Questo terreno è in un altro foglio. Invia una proposta separata oppure deseleziona i precedenti.');
+ if(selezione.has(k))selezione.delete(k);
+ else if(selezione.size>=100)return pannello('Puoi selezionare fino a 100 mappali per proposta.');
+ else selezione.add(k);
+ colora();pannello()
+}
+function gruppo(raw){
+ const [f,nums]=raw.split('.');
+ if(!fogli.includes(f)||!nums||nums.length>799)return;
+ const ids=nums.split(',').map(n=>f+'.'+n);
+ if(ids.length>100||!ids.every(id=>numeri.has(id)))return;
+ vista=new Set(ids);sheetView(f);enable('par');$('layers').open=false;centraPart(vista)
+}
+function cercaSenzaFoglio(){
+ if(!invito||inCorso)return;
+ const zona=lookupSheet(corrente()).name;
+ libera=true;scelta=true;vista.clear();selezione.clear();
+ dlg.close();barra(true);$('layers').open=false;
+ enable('par');enable('sheet');
+ go(core.includes(zona)?'@'+zona:zona);
+ pannello()
+}
+function vaiCarta(){
+ libera=false;
+ if(!invito||inCorso)return;
+ const k=corrente();
+ if(!$('cvF').checked&&$('cvNumero').value.trim()&&!valido())return messaggio('Correggi o cancella i numeri prima di scegliere sulla carta.');
+ selezione=new Set($('cvF').checked?[]:numeriScelti().map(n=>k+'.'+n));
+ dlg.close();scelta=true;vista.clear();barra(true);pannello();
+ $('layers').open=false;sheetView(k);enable('par');
+ if(selezione.size)centraPart(selezione);else detailsMap()
+}
+function terminaScelta(modo){
+ if(!scelta)return;
+ if(modo==='mappali'&&!selezione.size)return;
+ if(modo!=='annulla'){
+  if(libera&&primoFoglio())setFoglio(primoFoglio());
+  $('cvF').checked=modo==='foglio';$('cvM').checked=!$('cvF').checked;
+  $('cvNumero').value=$('cvF').checked?'':[...selezione].map(k=>k.split('.')[1]).join(', ');
+  listaNumeri()
+ }
+ scelta=false;libera=false;barra(false);selezione.clear();detailsMap();avvia(null,true);
+ if(modo!=='annulla'){
+  const campo=$('cvAutore').value.trim()?'cvNome':'cvAutore';
+  $(campo).focus({preventScroll:true});$(campo).scrollIntoView({block:'center'})
+ }
+}
+$('cvRibbon').onclick=()=>terminaScelta('mappali');
+$('cvSolo').onclick=()=>terminaScelta('foglio');
+$('cvAnnulla').onclick=()=>terminaScelta('annulla');
+$('baseCarta').addEventListener('change',()=>{if(scelta||inVista())requestAnimationFrame(colora)});
+map.on('zoomend',()=>{if(scelta&&libera)pannello();if(scelta||inVista())requestAnimationFrame(colora)});
 $('cvComune').onchange=()=>setFoglio(fogli.find(k=>k.startsWith($('cvComune').value)));
 $('cvFoglio').onchange=()=>{$('cvNumero').value='';listaNumeri();aggiorna()};
 $('cvNumero').oninput=()=>{listaNumeri();aggiorna()};
 $('cvM').onchange=$('cvF').onchange=aggiorna;$('cvNome').oninput=candidati;
-$('cvMappa').onclick=()=>vaiCarta(false);$('cvVedi').onclick=()=>vaiCarta(true);
+$('cvMappa').onclick=vaiCarta;$('cvCerca').onclick=cercaSenzaFoglio;
 $('cvAccedi').onclick=()=>entra($('cvLink').value,true);
 $('cvEsci').onclick=fine;$('chiudiCv').onclick=()=>dlg.close();
-$('cvRibbon').onclick=()=>{scelta=false;$('cvRibbon').hidden=true;avvia()};
+
 $('cvDalFoglio').onclick=()=>{relazione='foglio';avvia(sheet)};
-$('contribuisci').onclick=()=>avvia();
+$('contribuisci').onclick=()=>scelta?terminaScelta(selezione.size?'mappali':'annulla'):avvia();
 map.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-proponi]');if(b)b.onclick=()=>{map.closePopup();avvia(b.dataset.proponi)}});
 $('cvModifica').onclick=()=>{azzeraBusta();$('cvRiepilogo').hidden=true;$('cvDati').hidden=false;messaggio('');dlg.scrollTop=0};
 $('cvNuova').onclick=()=>{for(const id of ['cvNome','cvDial','cvNota','cvNumero'])$(id).value='';$('cvFonte').selectedIndex=0;$('cvModifica').click();aggiorna()};
@@ -2067,27 +2172,46 @@ $('cvPrepara').onclick=async()=>{
  try{
   if(!await valida(invito,chiavi.INVITI))return messaggio('Invito scaduto. Chiedi un nuovo link.');
   const x={chiave:'p'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),invito,autore,codice:valore(),nome:$('cvNome').value.trim(),variante:$('cvDial').value.trim(),fonte:$('cvFonte').value,nota:$('cvNota').value.trim()};
+  if(!$('cvF').checked)x.mappali=numeriScelti();
+  const rif=riferimento();
   const risultato=await cifra(x,chiavi.BUSTE);
   if(!invito||x.invito!==invito)return;
   azzeraBusta();busta=risultato;
-  $('cvTesto').value=busta;
-  $('cvSalva').download='proposta-valle-'+Date.now()+'.txt';
-  $('cvSalva').href=URL.createObjectURL(new Blob([busta+'\n'],{type:'text/plain;charset=utf-8'}));
   testo('cvFirma','Contributo di '+x.autore);
-  testo('cvRiassunto',[descr(x.codice),x.nome,x.variante,x.fonte,x.nota].filter(Boolean).join(' · '));
-  $('cvGit').href='https://github.com/nomeutentepippo/nomi-campagne-valle-san-lorenzo/issues/new?title=Proposta%20cifrata%20per%20l%27atlante&body='+encodeURIComponent(busta);
+  testo('cvRiassunto',[rif,x.nome,x.variante,x.fonte,x.nota].filter(Boolean).join(' · '));
   $('cvDati').hidden=true;$('cvRiepilogo').hidden=false;messaggio('');dlg.scrollTop=0
  }catch{messaggio('Non posso cifrare la proposta. Usa la pagina HTTPS aggiornata. Nessun dato è stato inviato.')}
  finally{$('cvPrepara').disabled=false}
 };
-$('cvCopia').onclick=async()=>{
- try{await navigator.clipboard.writeText(busta);messaggio('Testo cifrato copiato.')}
- catch{$('cvManuale').open=true;$('cvTesto').select();messaggio('Copia il testo selezionato e invialo al curatore.')}
+$('cvInvia').onclick=async()=>{
+ if(!invito||!busta||inCorso||$('cvInvia').hidden)return;
+ if(location.protocol==='file:')return messaggio('Apri il link ricevuto nella pagina online per inviare la proposta.');
+ inCorso=true;
+ const blocca=['cvInvia','cvModifica','cvEsci','chiudiCv'];
+ for(const id of blocca)$(id).disabled=true;
+ testo('cvInvia','Invio in corso…');messaggio('');
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000);
+ try{
+  const res=await fetch('https://atlante-valle-invii.natopigro.workers.dev/invia',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({invito,busta}),signal:ctrl.signal});
+  if(res.status===403)return messaggio('Invito scaduto, revocato o non valido. Chiedi un nuovo link al curatore.');
+  if(res.status===429)return messaggio('Limite giornaliero raggiunto. Riprova domani.');
+  if(!res.ok)throw Error();
+  const {ricevuta}=await res.json();
+  if(!/^[a-f0-9]{12}$/.test(ricevuta))throw Error();
+  busta='';testo('cvStato','Proposta inviata');testo('cvInfo','Ricevuta '+ricevuta+' · Il curatore esaminerà la tua proposta prima di pubblicarla sulla mappa.');
+  $('cvInfo').classList.add('ricevuta');
+  $('cvInvia').hidden=$('cvModifica').hidden=true;$('cvNuova').hidden=false;$('cvNuova').focus()
+ }catch{
+  messaggio('Non ho ricevuto conferma. Controlla la connessione e premi di nuovo «Invia al curatore». La stessa proposta verrà registrata una sola volta.')
+ }finally{
+  clearTimeout(timer);inCorso=false;testo('cvInvia','Invia al curatore');
+  for(const id of blocca)$(id).disabled=false
+ }
 };
-$('cvTesto').onclick=()=>$('cvTesto').select();
+dlg.addEventListener('cancel',e=>{if(inCorso)e.preventDefault()});
 let salvato='';try{salvato=sessionStorage.getItem('invito-valle')||''}catch{}
 if(!location.hash.startsWith('#invito=')&&salvato)entra(salvato,false);
-return {avvia,punto,entra,attiva:()=>scelta}
+return {avvia,punto,entra,gruppo,tocca,evidenzia,inVista,nelFoglio,daIngrandire,attiva:()=>scelta}
 })();
 // fine modulo contributi
 window.addEventListener('hashchange',startAt);
